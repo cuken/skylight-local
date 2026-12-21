@@ -1,0 +1,63 @@
+# Caddy in front of skylight-local. Used by docker-compose.yml.
+#
+# Every certificate here comes from tools/make-certs.sh, so Caddy never tries
+# to get one from Let's Encrypt for a name you don't own. Global options first:
+
+{
+	# No ACME for anything below. The web host can use a real certificate
+	# instead: delete its `tls` line and remove this option.
+	auto_https disable_certs
+}
+
+# The internal auth hook mosquitto calls is never meant to be reachable from
+# outside the compose network.
+(no_internal) {
+	@internal path /pushy/mqtt/*
+	respond @internal 404
+}
+
+# ---- The frame's API --------------------------------------------------------
+# Only the frame and the phone app use this name. The web app has its own host
+# below, so /app and /api/v1 are kept off this one.
+app.ourskylight.com {
+	tls /certs/app.ourskylight.com.crt /certs/app.ourskylight.com.key
+	import no_internal
+	@web path /app /app/* /api/v1 /api/v1/*
+	respond @web 404
+	reverse_proxy skylight-local:8000
+}
+
+# ---- Push registration ------------------------------------------------------
+# The Pushy SDK inside the app calls exactly these two paths. The MQTT side
+# goes straight to mosquitto on 8883.
+skylight-us-east-1.pushy.me {
+	tls /certs/skylight-us-east-1.pushy.me.crt /certs/skylight-us-east-1.pushy.me.key
+	@sdk path /register /devices/auth
+	handle @sdk {
+		reverse_proxy skylight-local:8000
+	}
+	respond 404
+}
+
+# ---- Feature flags (optional) -----------------------------------------------
+# Serves reference/flags.json in place of Skylight's LaunchDarkly project. Only
+# matters if your DNS sends these names here. The stream is Server-Sent
+# Events, so it must not be buffered.
+clientsdk.launchdarkly.com, clientstream.launchdarkly.com {
+	tls /certs/launchdarkly.crt /certs/launchdarkly.key
+	import no_internal
+	reverse_proxy skylight-local:8000 {
+		flush_interval -1
+	}
+}
+
+# ---- The web app ------------------------------------------------------------
+# SKYLIGHT_WEB_HOST comes from .env. With a private-CA certificate, browsers
+# will warn until you install ca.crt on the computer or phone you use. With a
+# real domain, drop the tls line (and `auto_https disable_certs` above) and
+# Caddy will fetch a certificate itself.
+{$SKYLIGHT_WEB_HOST} {
+	tls /certs/{$SKYLIGHT_WEB_HOST}.crt /certs/{$SKYLIGHT_WEB_HOST}.key
+	import no_internal
+	reverse_proxy skylight-local:8000
+}

@@ -1,0 +1,2066 @@
+{
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Relationships.Device": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.HouseholdConfigResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Attributes.BundleEntitlement": [
+  {
+   "field": "available",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Relationships": [
+  {
+   "field": "user",
+   "optional": true
+  },
+  {
+   "field": "device",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Relationships.User": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Attributes.FeatureBundle.FeatureBundleDetails": [
+  {
+   "field": "enabled",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.HouseholdConfigResponse.Data.Attributes": [
+  {
+   "field": "disney_profile_pictures",
+   "optional": true
+  },
+  {
+   "field": "disney_screensaver",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Relationships.User.Data": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "type",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Attributes": [
+  {
+   "field": "name",
+   "optional": false
+  },
+  {
+   "field": "notification_email",
+   "optional": false
+  },
+  {
+   "field": "apps",
+   "optional": true
+  },
+  {
+   "field": "brightness",
+   "optional": true
+  },
+  {
+   "field": "slideshow_speed",
+   "optional": true
+  },
+  {
+   "field": "slideshow_style",
+   "optional": true
+  },
+  {
+   "field": "sleeps_at",
+   "optional": false
+  },
+  {
+   "field": "wakes_at",
+   "optional": false
+  },
+  {
+   "field": "currently_sleeping",
+   "optional": true
+  },
+  {
+   "field": "sleep_mode_on",
+   "optional": true
+  },
+  {
+   "field": "sleep_mode",
+   "optional": true
+  },
+  {
+   "field": "sleep_sound",
+   "optional": true
+  },
+  {
+   "field": "sleep_sound_volume",
+   "optional": true
+  },
+  {
+   "field": "nightlight",
+   "optional": true
+  },
+  {
+   "field": "nightlight_brightness",
+   "optional": true
+  },
+  {
+   "field": "timezone",
+   "optional": false
+  },
+  {
+   "field": "start_sound",
+   "optional": true
+  },
+  {
+   "field": "show_caption",
+   "optional": true
+  },
+  {
+   "field": "show_heart",
+   "optional": true
+  },
+  {
+   "field": "blur_effect",
+   "optional": true
+  },
+  {
+   "field": "current_album_id",
+   "optional": true
+  },
+  {
+   "field": "side_by_side",
+   "optional": true
+  },
+  {
+   "field": "trial_expires_at",
+   "optional": true
+  },
+  {
+   "field": "user_created_at",
+   "optional": true
+  },
+  {
+   "field": "feature_bundle",
+   "optional": true
+  },
+  {
+   "field": "bundle_entitlement",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.HouseholdConfigResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Attributes.FeatureBundle": [
+  {
+   "field": "captions",
+   "optional": true
+  },
+  {
+   "field": "dinner_plans",
+   "optional": true
+  },
+  {
+   "field": "albums",
+   "optional": true
+  },
+  {
+   "field": "magic_import",
+   "optional": true
+  },
+  {
+   "field": "meal_planning",
+   "optional": true
+  },
+  {
+   "field": "screensaver",
+   "optional": true
+  },
+  {
+   "field": "rewards",
+   "optional": true
+  },
+  {
+   "field": "habit_tracking",
+   "optional": true
+  },
+  {
+   "field": "countdowns",
+   "optional": true
+  },
+  {
+   "field": "recipes",
+   "optional": true
+  },
+  {
+   "field": "disney",
+   "optional": true
+  },
+  {
+   "field": "timers",
+   "optional": true
+  },
+  {
+   "field": "nudges",
+   "optional": true
+  },
+  {
+   "field": "bundle_name",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.settings.model.SettingsResponse.Data.Relationships.Device.Data": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "type",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.response.lists.GeneralListResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  },
+  {
+   "field": "meta",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.response.items.GeneralListItemResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListAttributes": [
+  {
+   "field": "label",
+   "optional": false
+  },
+  {
+   "field": "color",
+   "optional": false
+  },
+  {
+   "field": "kind",
+   "optional": false
+  },
+  {
+   "field": "hide_on_device",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListRelationships": [
+  {
+   "field": "list_items",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListEntryItemAttributes": [
+  {
+   "field": "label",
+   "optional": false
+  },
+  {
+   "field": "status",
+   "optional": false
+  },
+  {
+   "field": "section",
+   "optional": false
+  },
+  {
+   "field": "position",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListEntry": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListIncluded": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListMeta": [
+  {
+   "field": "sections",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListEntryItem": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.lists.ListItems": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.items.ListItemAttributes": [
+  {
+   "field": "label",
+   "optional": false
+  },
+  {
+   "field": "status",
+   "optional": false
+  },
+  {
+   "field": "section",
+   "optional": false
+  },
+  {
+   "field": "position",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.model.items.ListItem": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.request.MoveListItemRequestParams": [
+  {
+   "field": "after_item_id",
+   "optional": false
+  },
+  {
+   "field": "section",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.request.DeleteMultipleListItemsParams": [
+  {
+   "field": "ids",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.lists.request.MoveItemsToSectionRequestParams": [
+  {
+   "field": "item_ids",
+   "optional": false
+  },
+  {
+   "field": "section",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.auth.OauthTokenResponse": [
+  {
+   "field": "access_token",
+   "optional": false
+  },
+  {
+   "field": "token_type",
+   "optional": false
+  },
+  {
+   "field": "expires_in",
+   "optional": false
+  },
+  {
+   "field": "refresh_token",
+   "optional": false
+  },
+  {
+   "field": "scope",
+   "optional": false
+  },
+  {
+   "field": "created_at",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.auth.OauthTokenRequest": [
+  {
+   "field": "skylight_api_client_device_fingerprint",
+   "optional": false
+  },
+  {
+   "field": "skylight_api_client_device_platform",
+   "optional": false
+  },
+  {
+   "field": "skylight_api_client_device_name",
+   "optional": false
+  },
+  {
+   "field": "skylight_api_client_device_os_version",
+   "optional": false
+  },
+  {
+   "field": "skylight_api_client_device_app_version",
+   "optional": false
+  },
+  {
+   "field": "skylight_api_client_device_hardware",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.reset.response.ResetResponse.Data": [
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.reset.response.ResetResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.reset.response.ResetResponse.Attributes": [
+  {
+   "field": "code",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.reset.request.ResetRequest": [
+  {
+   "field": "initiated_on_frame",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.StatusReportResponse": [
+  {
+   "field": "meta",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Meta": [
+  {
+   "field": "country_code",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "meta",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Data.Relationships": [
+  {
+   "field": "user",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Data.Relationships.User.Data": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "type",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Attributes": [
+  {
+   "field": "name",
+   "optional": false
+  },
+  {
+   "field": "token",
+   "optional": false
+  },
+  {
+   "field": "notification_email",
+   "optional": false
+  },
+  {
+   "field": "apps",
+   "optional": true
+  },
+  {
+   "field": "user_created_at",
+   "optional": true
+  },
+  {
+   "field": "category_id",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.StatusReportResponse.Meta": [
+  {
+   "field": "next_application_version",
+   "optional": false
+  },
+  {
+   "field": "next_watchdog_version",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Data.Relationships.User": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.ActivationResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.activation.models.StatusReportResponse.Meta.NextVersion": [
+  {
+   "field": "apk_url",
+   "optional": false
+  },
+  {
+   "field": "md5_hash",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.activation2.models.OAuthErrorBody": [
+  {
+   "field": "error",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.colors.model.ColorsApiResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.colors.model.ColorResponseModel": [
+  {
+   "field": "name",
+   "optional": false
+  },
+  {
+   "field": "hex",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.category.MealCategoryListResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.category.MealCategoryResponse.MealCategoryAttributes": [
+  {
+   "field": "color",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": false
+  },
+  {
+   "field": "enabled",
+   "optional": false
+  },
+  {
+   "field": "position",
+   "optional": false
+  }
+ ],
+ "meal_category": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.category.MealCategoryPatchResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeResponse.Relationships": [
+  {
+   "field": "meal_category",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeCreateResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeListResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeResponse.Attributes": [
+  {
+   "field": "summary",
+   "optional": true
+  },
+  {
+   "field": "description",
+   "optional": true
+  },
+  {
+   "field": "archived",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.AddRecipeIngredientsToGroceryListResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeResponse.Relationships.MealCategory.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipeResponse.Relationships.MealCategory": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.GetRecipeResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "meal_recipe": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": true
+  },
+  {
+   "field": "relationships",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.DeleteRecipeResponse.Meta": [
+  {
+   "field": "deleted_sitting_ids",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.recipes.RecipePatchResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingsListResponse.Meta": [
+  {
+   "field": "date_min",
+   "optional": true
+  },
+  {
+   "field": "date_max",
+   "optional": true
+  },
+  {
+   "field": "deleted_sitting_ids",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Relationships.MealCategory.CategoryData": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "type",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Relationships.MealRecipe.RecipeData": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "type",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Relationships": [
+  {
+   "field": "meal_category",
+   "optional": false
+  },
+  {
+   "field": "meal_recipe",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingsListResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  },
+  {
+   "field": "meta",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Attributes": [
+  {
+   "field": "instances",
+   "optional": false
+  },
+  {
+   "field": "summary",
+   "optional": true
+  },
+  {
+   "field": "note",
+   "optional": true
+  },
+  {
+   "field": "recurring",
+   "optional": true
+  },
+  {
+   "field": "rrule",
+   "optional": true
+  },
+  {
+   "field": "description",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Relationships.MealRecipe": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.response.sittings.SittingResponse.Relationships.MealCategory": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.request.category.EditMealCategoryRequest": [
+  {
+   "field": "label",
+   "optional": false
+  },
+  {
+   "field": "color",
+   "optional": false
+  },
+  {
+   "field": "enabled",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.request.recipes.RecipeRequest": [
+  {
+   "field": "summary",
+   "optional": false
+  },
+  {
+   "field": "description",
+   "optional": false
+  },
+  {
+   "field": "meal_category_id",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.request.sittings.SittingPatchRequest": [
+  {
+   "field": "date",
+   "optional": false
+  },
+  {
+   "field": "meal_category_id",
+   "optional": false
+  },
+  {
+   "field": "summary",
+   "optional": true
+  },
+  {
+   "field": "description",
+   "optional": true
+  },
+  {
+   "field": "meal_recipe_id",
+   "optional": true
+  },
+  {
+   "field": "note",
+   "optional": true
+  },
+  {
+   "field": "rrule",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.meals.models.request.sittings.SittingRequest": [
+  {
+   "field": "date",
+   "optional": false
+  },
+  {
+   "field": "meal_category_id",
+   "optional": false
+  },
+  {
+   "field": "meal_recipe_id",
+   "optional": false
+  },
+  {
+   "field": "summary",
+   "optional": false
+  },
+  {
+   "field": "description",
+   "optional": true
+  },
+  {
+   "field": "note",
+   "optional": true
+  },
+  {
+   "field": "rrule",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapWind": [
+  {
+   "field": "speed",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherHourlyForecastResponse": [
+  {
+   "field": "list",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherDailyForecastResponse": [
+  {
+   "field": "list",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapMain": [
+  {
+   "field": "temp",
+   "optional": false
+  },
+  {
+   "field": "temp_min",
+   "optional": false
+  },
+  {
+   "field": "temp_max",
+   "optional": false
+  },
+  {
+   "field": "humidity",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherDailyForecastResponse.Day": [
+  {
+   "field": "dt",
+   "optional": false
+  },
+  {
+   "field": "weather",
+   "optional": false
+  },
+  {
+   "field": "temp",
+   "optional": true
+  },
+  {
+   "field": "pop",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapFiveDayForecastResponse": [
+  {
+   "field": "list",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapFiveDayForecastResponse.ForecastWindow": [
+  {
+   "field": "dt",
+   "optional": false
+  },
+  {
+   "field": "main",
+   "optional": false
+  },
+  {
+   "field": "weather",
+   "optional": false
+  },
+  {
+   "field": "wind",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherDailyForecastResponse.Day.Temp": [
+  {
+   "field": "min",
+   "optional": true
+  },
+  {
+   "field": "max",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.Sys": [
+  {
+   "field": "sunrise",
+   "optional": false
+  },
+  {
+   "field": "sunset",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapCurrentWeatherResponse": [
+  {
+   "field": "dt",
+   "optional": false
+  },
+  {
+   "field": "main",
+   "optional": false
+  },
+  {
+   "field": "weather",
+   "optional": false
+  },
+  {
+   "field": "wind",
+   "optional": false
+  },
+  {
+   "field": "sys",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherDailyForecastResponse.Day.Weather": [
+  {
+   "field": "id",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherMapWeather": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "main",
+   "optional": false
+  },
+  {
+   "field": "description",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherHourlyForecastResponse.Hour": [
+  {
+   "field": "dt",
+   "optional": false
+  },
+  {
+   "field": "main",
+   "optional": false
+  },
+  {
+   "field": "weather",
+   "optional": false
+  },
+  {
+   "field": "pop",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherHourlyForecastResponse.Hour.Weather": [
+  {
+   "field": "id",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.weather.response.OpenWeatherHourlyForecastResponse.Hour.Main": [
+  {
+   "field": "temp",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.profiles.model.ProfileResponseModel": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.profiles.model.ProfileResponseModel.Attributes": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.profiles.model.ProfileResponseModel.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.features.albums.UpdateAlbumRequest": [
+  {
+   "field": "exclude_from_slideshow",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AddCategoryResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.ProfilePictureUrls": [
+  {
+   "field": "original",
+   "optional": true
+  },
+  {
+   "field": "xl",
+   "optional": true
+  },
+  {
+   "field": "large",
+   "optional": true
+  },
+  {
+   "field": "medium",
+   "optional": true
+  },
+  {
+   "field": "small",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.CalendarsResponse.CalendarData.Attributes.ActiveCalendar": [
+  {
+   "field": "name",
+   "optional": false
+  },
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "role",
+   "optional": true
+  },
+  {
+   "field": "editable",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AddCalendarEventResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.ReminderResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AddCategoryResponse.Category": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.FrameMessagesResponse": [
+  {
+   "field": "data",
+   "optional": true
+  },
+  {
+   "field": "meta",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.ReminderResponseAttributes": [
+  {
+   "field": "early",
+   "optional": true
+  },
+  {
+   "field": "on_time",
+   "optional": true
+  },
+  {
+   "field": "early_minutes_before",
+   "optional": true
+  },
+  {
+   "field": "sound_on",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.ReminderResponse.Attributes": [
+  {
+   "field": "early",
+   "optional": false
+  },
+  {
+   "field": "on_time",
+   "optional": false
+  },
+  {
+   "field": "early_minutes_before",
+   "optional": false
+  },
+  {
+   "field": "sound_on",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AlbumsResponse.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.FrameMessagesResponse.Data": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "attributes",
+   "optional": true
+  },
+  {
+   "field": "meta",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.CalendarsResponse.CalendarData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.Included": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.CreateCategoryResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.CalendarsResponse.CalendarData.Attributes": [
+  {
+   "field": "email",
+   "optional": false
+  },
+  {
+   "field": "provider",
+   "optional": false
+  },
+  {
+   "field": "active_calendars",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.ReminderResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.SetRemindersForEventRequest.SettingsForEvent": [
+  {
+   "field": "on_time",
+   "optional": false
+  },
+  {
+   "field": "early",
+   "optional": false
+  },
+  {
+   "field": "early_minutes_before",
+   "optional": false
+  },
+  {
+   "field": "sound_on",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.DeleteEventRequest": [
+  {
+   "field": "apply_to",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.SelectCategoryForChoreResponse.CategoryData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.MultipleCategoryChoreUpdateRequest": [
+  {
+   "field": "summary",
+   "optional": false
+  },
+  {
+   "field": "category_ids",
+   "optional": true
+  },
+  {
+   "field": "start",
+   "optional": true
+  },
+  {
+   "field": "start_time",
+   "optional": true
+  },
+  {
+   "field": "recurring",
+   "optional": true
+  },
+  {
+   "field": "recurring_until",
+   "optional": true
+  },
+  {
+   "field": "recurrence_set",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.FrameMessagesResponse.Attributes": [
+  {
+   "field": "asset_type",
+   "optional": false
+  },
+  {
+   "field": "asset_url",
+   "optional": false
+  },
+  {
+   "field": "album_ids",
+   "optional": true
+  },
+  {
+   "field": "caption",
+   "optional": true
+  },
+  {
+   "field": "created_at",
+   "optional": false
+  },
+  {
+   "field": "from_email",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.ChangeCategoryForEventResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.FrameMessagesResponse.FrameMessageDataMetadata": [
+  {
+   "field": "sync_token",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.SetRemindersForEventResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.SetRemindersForEventRequest": [
+  {
+   "field": "event_notification_setting_attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.ChoreCreationRequest": [
+  {
+   "field": "summary",
+   "optional": false
+  },
+  {
+   "field": "category_id",
+   "optional": false
+  },
+  {
+   "field": "start",
+   "optional": true
+  },
+  {
+   "field": "start_time",
+   "optional": true
+  },
+  {
+   "field": "recurring",
+   "optional": true
+  },
+  {
+   "field": "recurring_until",
+   "optional": true
+  },
+  {
+   "field": "recurrence_set",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.EditCalendarEventResponse": [
+  {
+   "field": "data",
+   "optional": false
+  },
+  {
+   "field": "included",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.CreateCategoryResponse.CategoryData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "profile_picture_urls",
+   "optional": true
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.FrameMessagesResponse.FrameMessageMetadata": [
+  {
+   "field": "has_next",
+   "optional": false
+  },
+  {
+   "field": "next_sync_token",
+   "optional": false
+  },
+  {
+   "field": "next_sync_after",
+   "optional": false
+  },
+  {
+   "field": "clear_cache",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.Relationships.EventNotificationSetting.EventData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AlbumsResponse.Attributes": [
+  {
+   "field": "title",
+   "optional": false
+  },
+  {
+   "field": "thumbnails",
+   "optional": true
+  },
+  {
+   "field": "photos_count",
+   "optional": true
+  },
+  {
+   "field": "videos_count",
+   "optional": true
+  },
+  {
+   "field": "kind",
+   "optional": true
+  },
+  {
+   "field": "exclude_from_slideshow",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.CategoriesResponse.Category": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.Relationships.EventNotificationSetting": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsResponse.Relationships": [
+  {
+   "field": "event_notification_setting",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.SelectCategoryForChoreResponse.Category": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.AddCategoryResponse.CategoryData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "profile_picture_urls",
+   "optional": true
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.UpdateReminderSettingsRequest": [
+  {
+   "field": "on_time",
+   "optional": false
+  },
+  {
+   "field": "early",
+   "optional": false
+  },
+  {
+   "field": "early_minutes_before",
+   "optional": false
+  },
+  {
+   "field": "sound_on",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.SelectCategoryForChoreResponse": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.ChoreUpdatePatchRequest": [
+  {
+   "field": "summary",
+   "optional": false
+  },
+  {
+   "field": "category_id",
+   "optional": false
+  },
+  {
+   "field": "start",
+   "optional": true
+  },
+  {
+   "field": "start_time",
+   "optional": true
+  },
+  {
+   "field": "recurring",
+   "optional": true
+  },
+  {
+   "field": "recurring_until",
+   "optional": true
+  },
+  {
+   "field": "recurrence_set",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.CreateCategoryResponse.ChoreData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.CategoriesResponse.CategoryData": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "profile_picture_urls",
+   "optional": true
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "CalendarEventIncludedAttributes$CalendarEventAttributesIncluded": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.Relationships": [
+  {
+   "field": "categories",
+   "optional": false
+  },
+  {
+   "field": "event_notification_setting",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEventIncludedAttributes.CategoryAttributes": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "label",
+   "optional": true
+  },
+  {
+   "field": "color",
+   "optional": true
+  },
+  {
+   "field": "selected_for_chore_chart",
+   "optional": false
+  },
+  {
+   "field": "linked_to_profile",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.Categories": [
+  {
+   "field": "data",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.EventNotificationSetting.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent": [
+  {
+   "field": "id",
+   "optional": true
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  },
+  {
+   "field": "relationships",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEventIncludedAttributes.CalendarEventAttributes": [
+  {
+   "field": "email",
+   "optional": false
+  },
+  {
+   "field": "provider",
+   "optional": false
+  },
+  {
+   "field": "active_calendars",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.CalendarAccount": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEventIncludedAttributes.ActiveCalendar": [
+  {
+   "field": "name",
+   "optional": false
+  },
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "role",
+   "optional": false
+  },
+  {
+   "field": "editable",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.EventNotificationSetting": [
+  {
+   "field": "data",
+   "optional": true
+  }
+ ],
+ "event_notification_setting": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "category": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "attributes",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.Attributes": [
+  {
+   "field": "summary",
+   "optional": true
+  },
+  {
+   "field": "owner_email",
+   "optional": true
+  },
+  {
+   "field": "invited_emails",
+   "optional": true
+  },
+  {
+   "field": "description",
+   "optional": true
+  },
+  {
+   "field": "location",
+   "optional": true
+  },
+  {
+   "field": "all_day",
+   "optional": true
+  },
+  {
+   "field": "starts_at",
+   "optional": false
+  },
+  {
+   "field": "ends_at",
+   "optional": false
+  },
+  {
+   "field": "kind",
+   "optional": false
+  },
+  {
+   "field": "recurring",
+   "optional": true
+  },
+  {
+   "field": "rrule",
+   "optional": true
+  },
+  {
+   "field": "lat",
+   "optional": true
+  },
+  {
+   "field": "lng",
+   "optional": true
+  },
+  {
+   "field": "source",
+   "optional": false
+  },
+  {
+   "field": "editable",
+   "optional": true
+  },
+  {
+   "field": "calendar_id",
+   "optional": true
+  },
+  {
+   "field": "countdown_enabled",
+   "optional": true
+  },
+  {
+   "field": "geocoding_attempted",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.CalendarAccount.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEventIncludedAttributes.NotificationSettingsAttributes": [
+  {
+   "field": "early",
+   "optional": true
+  },
+  {
+   "field": "on_time",
+   "optional": true
+  },
+  {
+   "field": "early_minutes_before",
+   "optional": true
+  },
+  {
+   "field": "sound_on",
+   "optional": true
+  }
+ ],
+ "com.skylight.source.network.models.calendar.CalendarEvent.Categories.Data": [
+  {
+   "field": "id",
+   "optional": false
+  },
+  {
+   "field": "type",
+   "optional": false
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+# Keep the build context small and, more importantly, keep local state out of
+# the image: a stray skylight.db copied in would shadow the data volume on
+# first boot and present the device with someone else's household.
+
+.git/
+.gitignore
+.gittoken
+
+# Local dev environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local state. Never ship these.
+*.db
+skylight.db
+.mitmproxy*/
+apicap/
+skyproxy/recordings.jsonl
+skyproxy/flows.jsonl
+
+# Skylight's binaries -- not ours to redistribute, and ~45 MB each.
+*.apk
+*.keystore
+device-apks/
+
+# Research artefacts and the mitmproxy harness: neither is imported by
+# skylight_local, and reference/ alone is several MB of JSON.
+#
+# Two files in here are runtime inputs, not research, and each needs its own
+# un-ignore: the LaunchDarkly bootstrap document and the Disney celebration
+# records. Anything the Dockerfile COPYs out of reference/ must be listed
+# below, or the build fails on a path the repository plainly has -- which is
+# how the celebration records missed the image twice over.
+reference/*
+!reference/flags.json
+!reference/reward-animations.json
+skyproxy/
+tests/
+tools/
+docs/
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# The web app's build inputs are wanted (the `web` stage builds them); its
+# outputs and dependencies are not. node_modules is large and platform-specific,
+# and shipping a stale local `dist` would mean the image serves whatever was
+# last built on someone's laptop rather than what the build stage produced.
+web/node_modules/
+web/dist/
+
+# Local dev scratch.
+dev-media/
+dev-avatars/
+
+# docker-compose.yml runtime state, certificates and secrets. Never in an image.
+state/
+certs/
+secrets/
+.env
+.env.*

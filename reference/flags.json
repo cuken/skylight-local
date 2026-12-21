@@ -1,0 +1,1727 @@
+{
+ "apple-2-way-sync": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 17,
+  "key": "apple-2-way-sync",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-enable-skyboard": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "tablet-enable-skyboard",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "new-device-activation": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "new-device-activation",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "default-up-for-grabs-chores-fe": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "default-up-for-grabs-chores-fe",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-dev-mode": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 140,
+  "key": "tablet-dev-mode",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-voice-nudges": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "buddy-voice-nudges",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-demo-mode": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 25,
+  "key": "tablet-demo-mode",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-new-calendar-settings": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 103,
+  "key": "tablet-new-calendar-settings",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "give-20-get-20-black-friday-text": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "give-20-get-20-black-friday-text",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "recipes": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 18,
+  "key": "recipes",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "meals-in-calendar-views": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 25,
+  "key": "meals-in-calendar-views",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "send-logs-button-visibility": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 29,
+  "key": "send-logs-button-visibility",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-profile-filter-in-rewards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-profile-filter-in-rewards",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-log-level-sentry": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 10,
+  "key": "tablet-log-level-sentry",
+  "value": 7,
+  "variation": 6,
+  "version": 3541
+ },
+ "buddy-plus": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "buddy-plus",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-onboarding-v2": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "tablet-onboarding-v2",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "up-for-grabs-improvements": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "up-for-grabs-improvements",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-event-bg-alpha": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 22,
+  "key": "tablet-event-bg-alpha",
+  "value": 128,
+  "variation": 3,
+  "version": 3541
+ },
+ "buddy-silent-nudges": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "buddy-silent-nudges",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-character-customization": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "buddy-character-customization",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "calendar-month-weather-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "calendar-month-weather-enabled",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-show-week-view-in-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 53,
+  "key": "tablet-show-week-view-in-tasks",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "backend-task-completed-notifications": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "backend-task-completed-notifications",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "plan-meal-button": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "plan-meal-button",
+  "prerequisites": [
+   "recipes"
+  ],
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "instacart-on-device": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "instacart-on-device",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "disney-reward-celebrations": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "disney-reward-celebrations",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-event-deletion-to-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-event-deletion-to-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "backend-task-due-reminders": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "backend-task-due-reminders",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-day-view-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-day-view-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "amp-status-report-day-frequency": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "amp-status-report-day-frequency",
+  "value": 7,
+  "variation": 2,
+  "version": 3541
+ },
+ "calendar-slideshow-controls": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 33,
+  "key": "calendar-slideshow-controls",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "default-rewards-fe": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "default-rewards-fe",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-month-view-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 12,
+  "key": "tablet-month-view-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-lists-ux-improvements": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tablet-lists-ux-improvements",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "widget-content-tile": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "widget-content-tile",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "calendar-gallery": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 52,
+  "key": "calendar-gallery",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "linked-tasks-backend": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "linked-tasks-backend",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "skylight-event-ics-invitations": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "skylight-event-ics-invitations",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-alarm": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "buddy-alarm",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "routines": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 45,
+  "key": "routines",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "up-for-grabs-chores": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "up-for-grabs-chores",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-character-customization-phase-2": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "buddy-character-customization-phase-2",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-calendar-home": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 18,
+  "key": "tablet-calendar-home",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-start-week-o": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-start-week-o",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "auth-debug-logging": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "auth-debug-logging",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-home-screen-whiteboard": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "tablet-home-screen-whiteboard",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "add-meals-without-recipes": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 17,
+  "key": "add-meals-without-recipes",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "task-due-reminders": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "task-due-reminders",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-screensaver": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "buddy-screensaver",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "late-chore-improvements": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "late-chore-improvements",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "backend-default-rewards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "backend-default-rewards",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-topbar-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "tablet-topbar-compose",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-cc-capture-bundle-entitlement": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "tablet-cc-capture-bundle-entitlement",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-shaded-weekends": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-shaded-weekends",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "uncategorized-events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "uncategorized-events",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-striped-events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "tablet-striped-events",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "task-description": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "task-description",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "calendar-month-swipe": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "calendar-month-swipe",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "countdown": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 12,
+  "key": "countdown",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "calendar-events-search": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "calendar-events-search",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "use-overlay-countdown-values": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "use-overlay-countdown-values",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "new-task-add-edit-drawer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "new-task-add-edit-drawer",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "side-by-side": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 193,
+  "key": "side-by-side",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-day-view-home": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tablet-day-view-home",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "rewards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 15,
+  "key": "rewards",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "email-mfa-login": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "email-mfa-login",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-event-add-edit-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "tablet-event-add-edit-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "skip-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 17,
+  "key": "skip-tasks",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "linked-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "linked-tasks",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-sleep-settings": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "buddy-sleep-settings",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-clock-quick-access": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "buddy-clock-quick-access",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "quick-add-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "quick-add-tasks",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-multiple-alarms": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "buddy-multiple-alarms",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "screensaver-schedule": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "screensaver-schedule",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "enable_tablet_reset": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 28,
+  "key": "enable_tablet_reset",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "chores-that-renew": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 12,
+  "key": "chores-that-renew",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-join-multi-day-events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "tablet-join-multi-day-events",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-album-exclusion": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 16,
+  "key": "tablet-album-exclusion",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-calendar-orientation": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 52,
+  "key": "tablet-calendar-orientation",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-show-weather-data": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 38,
+  "key": "tablet-show-weather-data",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "pause-screensaver-snackbar": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "pause-screensaver-snackbar",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "calendar-event-dialogs-in-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "calendar-event-dialogs-in-compose",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-weather-flyout": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "buddy-weather-flyout",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "profile-hats": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "profile-hats",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "habit-tracker": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 10,
+  "key": "habit-tracker",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "enable_tablet_multicategory_events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 33,
+  "key": "enable_tablet_multicategory_events",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "task-box": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 25,
+  "key": "task-box",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "disney-content-tile": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "disney-content-tile",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-monthview-new-datalayer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-monthview-new-datalayer",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "try-wifi-message": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "try-wifi-message",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-celebration-layer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-celebration-layer",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "anytime-and-timed-chores": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 49,
+  "key": "anytime-and-timed-chores",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-dayview-new-datalayer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 18,
+  "key": "tablet-dayview-new-datalayer",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-task-details-on-week-view": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-task-details-on-week-view",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "all-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "all-tasks",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-dogfood-screen-config": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 23,
+  "key": "tablet-dogfood-screen-config",
+  "value": {},
+  "variation": 0,
+  "version": 3541
+ },
+ "assistant-block-outgoing-communication": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "assistant-block-outgoing-communication",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-calendar-scaling": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 29,
+  "key": "tablet-calendar-scaling",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-event-details-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 10,
+  "key": "tablet-event-details-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "in-app-chat": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "in-app-chat",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "backend-translations-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "backend-translations-enabled",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-onboarding-v2-post-activation": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-onboarding-v2-post-activation",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-onboarding-v2-options": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "tablet-onboarding-v2-options",
+  "value": "legacy-and-new",
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-thundering-herd-detection": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-thundering-herd-detection",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-legacy-token-exchange": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "tablet-legacy-token-exchange",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "reorder-routines-in-app": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "reorder-routines-in-app",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-timer-hub": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "buddy-timer-hub",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-weekview-new-datalayer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 16,
+  "key": "tablet-weekview-new-datalayer",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "add-task-ux-updates": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "add-task-ux-updates",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "enable_modern_api_client": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "enable_modern_api_client",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "assistant-proactive-reminders-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "assistant-proactive-reminders-enabled",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-weather-and-events-on-screensaver": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-weather-and-events-on-screensaver",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-new-add-edit-calendar-event-drawer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "tablet-new-add-edit-calendar-event-drawer",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-screensaver-upcoming-events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tablet-screensaver-upcoming-events",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-add-to-grocery-list-entry-points": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-add-to-grocery-list-entry-points",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-open-in-recipes-button": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-open-in-recipes-button",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "dont-serialize-fallback-category": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "dont-serialize-fallback-category",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "chores-redesign-phase-1": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 33,
+  "key": "chores-redesign-phase-1",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tasks-reordering": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "tasks-reordering",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-sleep-schedule-phase-1": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "buddy-sleep-schedule-phase-1",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-language-setting": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-language-setting",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-meal-planning": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 38,
+  "key": "tablet-meal-planning",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-new-activation-flow": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 32,
+  "key": "tablet-new-activation-flow",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "calendar-week-weather-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "calendar-week-weather-enabled",
+  "prerequisites": [
+   "workmanager-weather-enabled"
+  ],
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-toolbar-changes": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 10,
+  "key": "tablet-toolbar-changes",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "profile-reordering": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 16,
+  "key": "profile-reordering",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-orientation-enforcer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-orientation-enforcer",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "dev-task-cache-ttl-seconds": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "dev-task-cache-ttl-seconds",
+  "value": 7200,
+  "variation": 0,
+  "version": 3541
+ },
+ "workmanager-current-weather-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "workmanager-current-weather-enabled",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "search-tasks": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "search-tasks",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-onboarding-v2-post-activation-escape-hatch-seconds": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tablet-onboarding-v2-post-activation-escape-hatch-seconds",
+  "value": 40,
+  "variation": 4,
+  "version": 3541
+ },
+ "tablet-start-month-current-week": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-start-month-current-week",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-dim-past-events": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-dim-past-events",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-timer-pause": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "buddy-timer-pause",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-calendar-month-canvas": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-calendar-month-canvas",
+  "prerequisites": [
+   "calendar-month-swipe"
+  ],
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-profile-pictures": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tablet-profile-pictures",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "task-completed-notifications": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "task-completed-notifications",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "sync-after-initial-grace-period": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 25,
+  "key": "sync-after-initial-grace-period",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "assistant-manual-reply-only": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "assistant-manual-reply-only",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "emoji-celebration": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 61,
+  "key": "emoji-celebration",
+  "value": "☀️,😎,🌴,🍦,🍉,🏖️,🩴,🏝️,🌻,🍓,🥥,🍍,⛱️,🦀,🍰,🥦,🌽,🧚,🍒,🍑,🥑,🦩,🐝,🐯,🐷,🐠,🦈,🐬,⚽,🪁,👒,🫧,🧸,🛼,🫛",
+  "variation": 3,
+  "version": 3541
+ },
+ "tablet-no-default-zoom": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-no-default-zoom",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "disney-mode": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 28,
+  "key": "disney-mode",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "international-weather": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "international-weather",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "pushy-send-to-mobile-devices": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "pushy-send-to-mobile-devices",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-week-view-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "tablet-week-view-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-schedule-compose": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 28,
+  "key": "tablet-schedule-compose",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-school-calendar-content-tile": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-school-calendar-content-tile",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "enable_xsmall_font_key": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "enable_xsmall_font_key",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-home-tasks-independent-data": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-home-tasks-independent-data",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-countdown-emoji": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 24,
+  "key": "tablet-countdown-emoji",
+  "value": {
+   "titleVariationToKeyword": {
+    "mother's day": "mothers_day",
+    "boxing day": "boxing_day",
+    "nowruz": "nowruz",
+    "mid autumn festival": "mid_autumn_festival",
+    "birthday party": "birthday",
+    "new year's day": "new_years_day",
+    "martin luther king day": "mlk_day_us",
+    "new year's": "new_years_day",
+    "halloween": "halloween",
+    "trip": "vacation",
+    "canada day": "canada_day",
+    "graduation": "graduate",
+    "school": "first_day_of_school",
+    "graduate": "graduate",
+    "mother’s day": "mothers_day",
+    "game day": "sports_event",
+    "MLK Jr Day": "mlk_day_us",
+    "new year": "new_years_day",
+    "sports game": "sports_event",
+    "australia day": "australia_day",
+    "pride month": "pride_month",
+    "women's day": "international_womens_day",
+    "july 4": "independence_day_us",
+    "carnival": "carnival",
+    "international women's day": "international_womens_day",
+    "norooz": "nowruz",
+    "bday party": "birthday",
+    "valentine's day": "valentines_day",
+    "celebration": "party",
+    "first day of school": "first_day_of_school",
+    "eid al-adha": "eid",
+    "easter sunday": "easter",
+    "kwanzaa": "kwanzaa",
+    "pride": "pride_month",
+    "día de los muertos": "day_of_the_dead",
+    "yom kippur": "yom_kippur",
+    "cinco de mayo": "cinco_de_mayo",
+    "sports event": "sports_event",
+    "party": "party",
+    "labor day": "labor_day_us",
+    "obon": "obon",
+    "eid": "eid",
+    "thanksgiving (us)": "thanksgiving_us",
+    "MLK Day": "mlk_day_us",
+    "deepavali": "diwali",
+    "tournament": "sports_event",
+    "oktoberfest": "oktoberfest",
+    "pesach": "passover",
+    "b-day": "birthday",
+    "4th of july": "independence_day_us",
+    "St. Patrick’s Day": "st_patricks_day",
+    "memorial day": "veterans_memorial_day_us",
+    "bday": "birthday",
+    "earth day": "earth_day",
+    "father's day": "fathers_day",
+    "valentines": "valentines_day",
+    "vacation": "vacation",
+    "Independence Day": "independence_day_us",
+    "wedding": "wedding_anniversary",
+    "chinese new year": "lunar_new_year",
+    "st patrick's day": "st_patricks_day",
+    "xmas": "christmas",
+    "vesak": "vesak",
+    "new years": "new_years_day",
+    "festival of colors": "holi",
+    "chanukah": "hanukkah",
+    "holiday trip": "vacation",
+    "indigenous peoples' day": "indigenous_peoples_day",
+    "valentine's": "valentines_day",
+    "mlk day": "mlk_day_us",
+    "diwali": "diwali",
+    "eid al-fitr": "eid",
+    "veterans day": "veterans_memorial_day_us",
+    "buddha day": "vesak",
+    "day of the dead": "day_of_the_dead",
+    "rosh hashana": "rosh_hashanah",
+    "school starts": "first_day_of_school",
+    "mardi gras": "mardi_gras",
+    "lunar new year": "lunar_new_year",
+    "labour day": "labor_day_us",
+    "disney": "disney",
+    "mid-autumn festival": "mid_autumn_festival",
+    "thanksgiving": "thanksgiving_us",
+    "MLK Jr. Day": "mlk_day_us",
+    "christmas day": "christmas",
+    "travel": "vacation",
+    "ramazan": "ramadan",
+    "anniversary": "wedding_anniversary"
+   },
+   "keywordToEmojis": {
+    "birthday": [
+     "🎂",
+     "🎉",
+     "🥳",
+     "🎈"
+    ],
+    "obon": [
+     "🏮"
+    ],
+    "eid": [
+     "🌙"
+    ],
+    "first_day_of_school": [
+     "🎒",
+     "📚",
+     "🚌"
+    ],
+    "international_womens_day": [
+     "🌸"
+    ],
+    "indigenous_peoples_day": [
+     "🌎"
+    ],
+    "thanksgiving_us": [
+     "🦃"
+    ],
+    "boxing_day": [
+     "📦"
+    ],
+    "lunar_new_year": [
+     "🧧"
+    ],
+    "veterans_memorial_day_us": [
+     "🎖️"
+    ],
+    "pride_month": [
+     "🌈"
+    ],
+    "independence_day_us": [
+     "🎆"
+    ],
+    "nowruz": [
+     "🌸"
+    ],
+    "hanukkah": [
+     "🕎"
+    ],
+    "day_of_the_dead": [
+     "🕯️"
+    ],
+    "easter": [
+     "🐰"
+    ],
+    "canada_day": [
+     "🇨🇦"
+    ],
+    "wedding_anniversary": [
+     "❤️"
+    ],
+    "halloween": [
+     "🎃"
+    ],
+    "ramadan": [
+     "🌙"
+    ],
+    "mid_autumn_festival": [
+     "🌕"
+    ],
+    "graduation": [
+     "🎓",
+     "🎉"
+    ],
+    "graduate": [
+     "🎓"
+    ],
+    "earth_day": [
+     "🌍"
+    ],
+    "vacation": [
+     "🌴",
+     "🏖️"
+    ],
+    "valentines_day": [
+     "❤️"
+    ],
+    "labor_day_us": [
+     "🛠️"
+    ],
+    "rosh_hashanah": [
+     "🍎"
+    ],
+    "sports_event": [
+     "🏆",
+     "⚽",
+     "🏀",
+     "🏈"
+    ],
+    "st_patricks_day": [
+     "☘️"
+    ],
+    "vesak": [
+     "🪷"
+    ],
+    "passover": [
+     "🍷"
+    ],
+    "yom_kippur": [
+     "✡️"
+    ],
+    "octoberfest": [
+     "🍺"
+    ],
+    "carnival": [
+     "🎉"
+    ],
+    "australia_day": [
+     "🇦🇺"
+    ],
+    "christmas": [
+     "🎄"
+    ],
+    "diwali": [
+     "🪔"
+    ],
+    "mlk_day_us": [
+     "🕊️"
+    ],
+    "holi ": [
+     "🎨"
+    ],
+    "disney": [
+     "🏰",
+     "🎢",
+     "✨",
+     "🌍"
+    ],
+    "kwanzaa": [
+     "🕯️"
+    ],
+    "mardi_gras": [
+     "🎭"
+    ],
+    "fathers_day": [
+     "💞"
+    ],
+    "cinco_de_mayo": [
+     "🎉"
+    ],
+    "new_years_day": [
+     "🎆"
+    ],
+    "party": [
+     "🎉",
+     "🥳",
+     "🎈"
+    ],
+    "mothers_day": [
+     "💞"
+    ]
+   }
+  },
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-nudges": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "buddy-nudges",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-activation": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 32,
+  "key": "buddy-activation",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "parental-lock": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 19,
+  "key": "parental-lock",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-slideshow-num-exo": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 25,
+  "key": "tablet-slideshow-num-exo",
+  "value": 1,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-disney": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "tablet-disney",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-allow-greeting-cards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "tablet-allow-greeting-cards",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-scheduleview-new-datalayer": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 11,
+  "key": "tablet-scheduleview-new-datalayer",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-two-way-sync": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 31,
+  "key": "tablet-two-way-sync",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-timers-phase-2": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 12,
+  "key": "buddy-timers-phase-2",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-videos-to-greeting-cards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "tablet-videos-to-greeting-cards",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-timers-phase-1": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 14,
+  "key": "buddy-timers-phase-1",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "reduce-the-chores-thundering-herd": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "reduce-the-chores-thundering-herd",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-sidekick-awareness": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 10,
+  "key": "tablet-sidekick-awareness",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "photo-resizing-options": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "photo-resizing-options",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tag-amazon-purchasers": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 7,
+  "key": "tag-amazon-purchasers",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "dev-reuse-task-queries": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "dev-reuse-task-queries",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "meal-planning": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 74,
+  "key": "meal-planning",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "backend-default-up-for-grabs-chores": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 3,
+  "key": "backend-default-up-for-grabs-chores",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-weather": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "buddy-weather",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "disney-task-celebrations": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 16,
+  "key": "disney-task-celebrations",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "test-ld-flag": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "test-ld-flag",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "activity-planner-content-tile": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 5,
+  "key": "activity-planner-content-tile",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "event-keyword-matching": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "event-keyword-matching",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-calendar-day-swipe": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 9,
+  "key": "tablet-calendar-day-swipe",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "remove-stars": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "remove-stars",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "workmanager-weather-enabled": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 15,
+  "key": "workmanager-weather-enabled",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "replace-categories-with-profiles": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 26,
+  "key": "replace-categories-with-profiles",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "tablet-lists-rebuild": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 15,
+  "key": "tablet-lists-rebuild",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "disable-glide-resizing": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 13,
+  "key": "disable-glide-resizing",
+  "value": true,
+  "variation": 0,
+  "version": 3541
+ },
+ "buddy-snooze-alarms": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 8,
+  "key": "buddy-snooze-alarms",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "tablet-free-trial-banner-visibility": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 4,
+  "key": "tablet-free-trial-banner-visibility",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "buddy-rewards": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 6,
+  "key": "buddy-rewards",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ },
+ "default-calendar-improvements": {
+  "debugEventsUntilDate": 0,
+  "flagVersion": 2,
+  "key": "default-calendar-improvements",
+  "value": false,
+  "variation": 1,
+  "version": 3541
+ }
+}

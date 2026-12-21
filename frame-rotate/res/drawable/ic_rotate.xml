@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A portrait frame and a landscape frame overlapping: the whole app in one
+     glyph. Kept to straight-line paths so it is readable and verifiable rather
+     than a copied blob of curve data. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- landscape frame -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M1,8 H23 V16 H1 Z" />
+
+    <!-- portrait frame, drawn over it -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9,2 H15 V22 H9 Z" />
+
+    <!-- portrait frame outline, so it reads against a white launcher background -->
+    <path
+        android:strokeColor="#1E88E5"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M9,2 H15 V22 H9 Z" />
+</vector>

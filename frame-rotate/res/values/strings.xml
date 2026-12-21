@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rotate Frame</string>
+
+    <string name="current_fmt">Now: %1$s</string>
+
+    <string name="portrait">Portrait</string>
+    <string name="portrait_flipped">Portrait, other way up</string>
+    <string name="landscape">Landscape</string>
+    <string name="landscape_flipped">Landscape, upside down</string>
+
+    <string name="name_landscape">Landscape (0°)</string>
+    <string name="name_portrait">Portrait (90°)</string>
+    <string name="name_landscape_flipped">Landscape, upside down (180°)</string>
+    <string name="name_portrait_flipped">Portrait, other way up (270°)</string>
+    <string name="name_unknown">Unknown</string>
+
+    <string name="needs_permission">Rotate Frame needs the "Modify system settings" permission before it can turn the screen.</string>
+    <string name="grant">Grant permission</string>
+    <string name="grant_failed">Could not open the settings screen. Grant "Modify system settings" to Rotate Frame by hand.</string>
+    <string name="write_failed">Could not change the rotation. Check that "Modify system settings" is still granted.</string>
+    <string name="done">Done</string>
+</resources>

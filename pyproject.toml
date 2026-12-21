@@ -1,0 +1,70 @@
+[project]
+name = "skylight-local"
+version = "0.1.0"
+description = "Self-hosted backend for the Skylight Calendar device app"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.20",
+    "httpx>=0.27",
+    "python-dateutil>=2.9",
+    "python-multipart>=0.0.9",
+    "greenlet>=3.0",
+    # JWT verification for the web app's OIDC provider. Hand-rolling
+    # RS256 signature checking against a rotating JWKS is not a
+    # reasonable thing to own; `crypto` pulls the RSA backend.
+    "pyjwt[crypto]>=2.9",
+    # Fernet, for provider refresh tokens at rest. Those are standing grants to
+    # somebody's whole calendar and this database is backed up regularly,
+    # so plaintext means every backup snapshot carries one. Declared
+    # explicitly even though `pyjwt[crypto]` already pulls it — depending on it
+    # by accident is not depending on it.
+    "cryptography>=42",
+    # MQTT, to publish refresh notifications the way the client's own SDK
+    # expects to receive them (#65). Implementing MQTT by hand to talk to a
+    # broker is not a reasonable thing to own.
+    "paho-mqtt>=2.1",
+    # PDF handling for Magic Import (#138). A forwarded newsletter is very
+    # often a PDF, and a PDF is not text: its content streams are Flate
+    # compressed, so decoding the bytes as UTF-8 hands a model file structure
+    # and replacement characters rather than words.
+    #
+    # Two libraries because we send both halves — see `services/pdf.py`.
+    # `pypdf` reads the text layer; `pypdfium2` rasterises the pages. Both ship
+    # wheels and need nothing installed in the image, which is why they beat
+    # `pdf2image` (wants poppler) and PyMuPDF (faster, nicer, and AGPL — not a
+    # licence to take on by accident for a family server).
+    "pypdf>=5.1",
+    "pypdfium2>=4.30",
+    # PDFium hands back a raw pixel buffer; something has to encode it. Writing
+    # a PNG encoder by hand is ~25 lines of zlib and struct, and a subtle bug
+    # there produces a *corrupt image a model reads as noise* — silent, and the
+    # exact failure class this whole feature is built to avoid. Pillow is
+    # ubiquitous, ships wheels for every platform we run, and needs nothing in
+    # the image.
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    # Runs the suite across worker processes. The box CI runs on has 4 vCPU and
+    # this suite is single-process without it — most of its wall clock is one
+    # core waiting on SQLite and asyncio sleeps while three sit idle.
+    #
+    # Safe here because the fixtures already isolate: every test gets its own
+    # database under `tmp_path`, nothing binds a fixed port, and module-level
+    # state (`services.kroger._choice_cache`) is per-process, so a worker
+    # cannot see another's.
+    "pytest-xdist>=3.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["skylight_local*"]

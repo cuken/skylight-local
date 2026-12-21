@@ -1,0 +1,75 @@
+/*
+ * Design tokens, read off the real Skylight web UI.
+ *
+ * Two rules do most of the work:
+ *
+ *  - A profile is stored as ONE saturated hex. Chips and cards are that colour
+ *    at low alpha; rings, fills and badges are it at full strength. Never store
+ *    a pre-lightened pastel — it washes out twice.
+ *  - Orange means "now", and nothing else ever uses it, so it can never collide
+ *    with a person's colour.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0b0c;
+  --surface: #171719;
+  --surface-2: #212124;
+  --surface-3: #2b2b2f;
+
+  --text: #f3f1ee;
+  --text-muted: #918d88;
+  --text-faint: #63605c;
+
+  --accent: #2f6fd0;          /* the "+" action and inline links, nothing else */
+  --accent-text: #6ea8f0;
+  --now: #f0623c;             /* reserved: today's date, the current-time bar */
+
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+           Georgia, ui-serif, serif;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+
+  --gap: 12px;
+  --pad: 16px;
+  --tap: 56px;                /* circular icon buttons */
+
+  --ring: 0 0 0 2px var(--surface-3);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * Everything observed is dark, so dark is the default rather than an
+ * afterthought. Light derives from the same tokens instead of being a second
+ * design.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f4f1;
+  --surface: #ffffff;
+  --surface-2: #f0ece7;
+  --surface-3: #e2ddd6;
+  --text: #16150f;
+  --text-muted: #6a655e;
+  --text-faint: #96908a;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* Per-tab accent circles, matching the hub. */
+:root {
+  --tab-calendar: #7a3b36;
+  --tab-tasks: #33562f;
+  --tab-rewards: #8a6420;
+  --tab-lists: #7a6a1f;
+  --tab-meals: #7a4520;
+  --tab-recipes: #1f4f63;
+  --tab-photos: #1e4a7a;
+  --tab-profiles: #45454a;
+  --tab-import: #4a2f6b;
+}

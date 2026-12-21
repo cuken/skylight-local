@@ -1,0 +1,99 @@
+# skylight-local on a single Docker host: the server, a push broker, and Caddy
+# terminating TLS for the hostnames the frame expects.
+#
+#   cp .env.example .env         # then edit it
+#   tools/make-certs.sh ./certs skylight.home.arpa
+#   mkdir -p secrets && ...      # see docs/SETUP.md, step 2
+#   docker compose up -d --build
+#
+# Full walkthrough: docs/SETUP.md.
+
+services:
+  # The service name is load-bearing: deploy/mosquitto.conf calls back to
+  # http://skylight-local:8000 to authenticate every MQTT connection.
+  skylight-local:
+    build: .
+    restart: unless-stopped
+    environment:
+      # Never forward unknown requests to Skylight's real servers.
+      SKYLIGHT_PASSTHROUGH: "0"
+      SKYLIGHT_PLUS: "1"
+
+      # Where the frame thinks it is (answered during setup, used for weather).
+      SKYLIGHT_TIMEZONE: ${SKYLIGHT_TIMEZONE:-America/New_York}
+      SKYLIGHT_LAT: ${SKYLIGHT_LAT:-0}
+      SKYLIGHT_LNG: ${SKYLIGHT_LNG:-0}
+      SKYLIGHT_CITY: ${SKYLIGHT_CITY:-Home}
+      SKYLIGHT_STATE: ${SKYLIGHT_STATE:-}
+      SKYLIGHT_COUNTRY: ${SKYLIGHT_COUNTRY:-United States}
+      SKYLIGHT_COUNTRY_CODE: ${SKYLIGHT_COUNTRY_CODE:-US}
+
+      # Web app sign-in. "static" = one shared token, no identity provider.
+      # See docs/webapp.md to use an OIDC provider such as Keycloak instead.
+      SKYLIGHT_WEB_AUTH: static
+      SKYLIGHT_WEB_TOKEN_FILE: /run/secrets/web_token
+      SKYLIGHT_PUBLIC_BASE: https://${SKYLIGHT_WEB_HOST}
+
+      # Encrypts stored credentials (calendar tokens, LLM keys, mailbox password).
+      SKYLIGHT_SECRET_KEY_FILE: /run/secrets/secret_key
+
+      # Live updates on the frame, through the broker below.
+      SKYLIGHT_MQTT_HOST: mosquitto
+      SKYLIGHT_MQTT_PORT: "1883"
+      SKYLIGHT_MQTT_USERNAME: skylight-local
+      SKYLIGHT_MQTT_PASSWORD_FILE: /run/secrets/mqtt_password
+
+      # Optional extras: see .env.example and docs/SETUP.md, "Optional features".
+      SKYLIGHT_GEOCODER_CONTACT: ${SKYLIGHT_GEOCODER_CONTACT:-}
+      SKYLIGHT_GEOCODER_COUNTRY: ${SKYLIGHT_GEOCODER_COUNTRY:-}
+      SKYLIGHT_OLLAMA_URL: ${SKYLIGHT_OLLAMA_URL:-}
+    secrets: [web_token, secret_key, mqtt_password]
+    volumes:
+      # All three must be writable by uid 10001 (the container's user):
+      #   sudo chown -R 10001:10001 state/data state/media state/avatars
+      - ./state/data:/data           # SQLite database. Back this up.
+      - ./state/media:/media         # photos shown on the frame
+      - ./state/avatars:/avatars     # profile pictures
+    # Handy for the CLI and for curl from the host. Not needed by the frame.
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Mosquitto with the go-auth plugin, which asks skylight-local whether each
+  # connection and topic is allowed. The frame connects here directly on 8883
+  # with TLS, believing it is talking to Pushy.
+  mosquitto:
+    image: iegomez/mosquitto-go-auth:latest
+    restart: unless-stopped
+    depends_on: [skylight-local]
+    volumes:
+      - ./deploy/mosquitto.conf:/etc/mosquitto/mosquitto.conf:ro
+      # Needs skylight-us-east-1.pushy.me.{crt,key}; readable by uid 1000.
+      - ./certs/server:/mosquitto/certs:ro
+      # Queued messages survive a broker restart. Owned by uid 1000.
+      - ./state/mosquitto:/var/lib/mosquitto
+    ports:
+      - "8883:8883"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [skylight-local]
+    environment:
+      SKYLIGHT_WEB_HOST: ${SKYLIGHT_WEB_HOST}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs/server:/certs:ro
+      - caddy-data:/data
+    ports:
+      - "443:443"
+
+secrets:
+  web_token:
+    file: ./secrets/web_token
+  secret_key:
+    file: ./secrets/secret_key
+  mqtt_password:
+    file: ./secrets/mqtt_password
+
+volumes:
+  caddy-data:

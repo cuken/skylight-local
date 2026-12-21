@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.skylightlocal.framerotate"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="33" />
+
+    <!-- Writing user_rotation is a Settings.System write, which is a "special"
+         permission: declaring it is not enough, it has to be granted per-app.
+         tools/install-frame-rotate.sh grants it over adb; the app also offers
+         the Settings screen as a fallback so the frame can recover on its own. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <!-- A frame has no accelerometer, so nothing here should ever be asked to
+         follow one. -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_rotate"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <!-- configChanges: the screen turns underneath this activity while it is
+             on top of it. Handling the change keeps it from being torn down and
+             rebuilt mid-rotation, so the buttons stay under the finger. -->
+        <activity
+            android:name=".RotateActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

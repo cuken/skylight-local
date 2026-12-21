@@ -1,0 +1,84 @@
+Delivered-To: skylight.mailbox@example.net
+Received: by 2002:db8:0:1::1 with SMTP id a1b2c3d4e5f6;
+        Tue, 11 Aug 2026 21:55:03 -0700 (PDT)
+X-Received: by 2002:db8:0:2::1 with SMTP id 0000000000-0000000000mr0000000b3.1.1786510503000;
+        Tue, 11 Aug 2026 21:55:03 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1786510503; cv=pass;
+        d=mail.example.net; s=arc-2026;
+        b=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         AAAA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=mail.example.net; s=arc-2026;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=;
+        b=CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+         CCCC==
+ARC-Authentication-Results: i=2; mx.example.net;
+       dkim=pass header.i=@forwarder.example.org header.s=fwd2026 header.b=DDDDDDDD;
+       dkim=pass header.i=@example.com header.s=fwd2026 header.b=EEEEEEEE;
+       dkim=pass header.i=@example.org header.s=mail2026 header.b=FFFFFFFF;
+       spf=pass (mx.example.net: domain of srs0=abcd=fg=example.org=parent@example.com designates 192.0.2.25 as permitted sender) smtp.mailfrom="SRS0=abcd=fg=example.org=parent@example.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=example.com
+Return-Path: <SRS0=abcd=fg=example.org=parent@example.com>
+Received: from relay.forwarder.example.org (relay.forwarder.example.org. [192.0.2.25])
+        by mx.example.net with ESMTPS id 0000000000-0000000000si0000000b3.1
+        for <skylight.mailbox@example.net>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 11 Aug 2026 21:55:03 -0700 (PDT)
+Received-SPF: pass (mx.example.net: domain of srs0=abcd=fg=example.org=parent@example.com designates 192.0.2.25 as permitted sender) client-ip=192.0.2.25;
+Authentication-Results: mx.example.net;
+       dkim=pass header.i=@forwarder.example.org header.s=fwd2026 header.b=DDDDDDDD;
+       dkim=pass header.i=@example.com header.s=fwd2026 header.b=EEEEEEEE;
+       dkim=pass header.i=@example.org header.s=mail2026 header.b=FFFFFFFF;
+       spf=pass (mx.example.net: domain of srs0=abcd=fg=example.org=parent@example.com designates 192.0.2.25 as permitted sender) smtp.mailfrom="SRS0=abcd=fg=example.org=parent@example.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=example.com
+DKIM-Signature: v=1; a=rsa-sha256; s=fwd2026; d=forwarder.example.org; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID; t=1786510502; x=1787115302;
+	bh=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=;
+	b=DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD==;
+DKIM-Signature: v=1; a=rsa-sha256; s=fwd2026; d=example.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID; t=1786510502; x=1787115302;
+	bh=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=;
+	b=EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE==;
+X-Forwarded-To: skylight.mailbox@example.net
+X-Forwarded-For: import+testtoken123@example.com skylight.mailbox@example.net
+Feedback-ID: example.com:1:1:Forwarder
+Received: from mail-out.example.org (2001:db8::25)
+        by forwarder.example.org (forwarder) id 0000000000AA
+        for <import+testtoken123@example.com>; Wed, 12 Aug 2026 04:54:56 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=fwd2026; d=forwarder.example.org; cv=none;
+	b=GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG==;
+ARC-Authentication-Results: i=1; mx.forwarder.example.org;
+	dkim=pass header.d=example.org header.s=mail2026 header.b=FFFFFFFF;
+	dmarc=pass header.from=example.com policy.dmarc=none;
+	spf=pass (mx.forwarder.example.org: domain of parent@example.com designates 2001:db8::25 as permitted sender) smtp.mailfrom=parent@example.com;
+	arc=none smtp.remote-ip="2001:db8::25"
+Received-SPF: pass (mx.forwarder.example.org: domain of parent@example.com designates 2001:db8::25 as permitted sender)
+	receiver=mx.forwarder.example.org; client-ip=2001:db8::25; envelope-from="parent@example.com"; helo=mail-out.example.org;
+Received: by mail-out.example.org with SMTP id 0000000000-0000000000so0000000d50.2
+        for <import+testtoken123@example.com>; Tue, 11 Aug 2026 21:54:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=example.org; s=mail2026; t=1786510496; x=1787115296;
+        h=content-type:to:subject:message-id:date:from:mime-version;
+        bh=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=;
+        b=FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+         FFFF==
+MIME-Version: 1.0
+From: A Parent <parent@example.com>
+Date: Wed, 12 Aug 2026 00:54:45 -0400
+Message-ID: <synthetic-0001@mail-out.example.org>
+Subject: Does it work properly?
+To: import+testtoken123@example.com
+Content-Type: multipart/alternative; boundary="000000000000884d390658d263d7"
+
+--000000000000884d390658d263d7
+Content-Type: text/plain; charset="UTF-8"
+
+Did you get testtoken123?
+
+--000000000000884d390658d263d7
+Content-Type: text/html; charset="UTF-8"
+
+<div dir="ltr">Did you get testtoken123?</div>
+
+--000000000000884d390658d263d7--

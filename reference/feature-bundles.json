@@ -1,0 +1,109 @@
+{
+ "basic": {
+  "chores": {
+   "enabled": true
+  },
+  "dinner_plans": {
+   "enabled": true
+  },
+  "lists": {
+   "enabled": true
+  },
+  "countdowns": {
+   "enabled": true
+  },
+  "captions": {
+   "enabled": false
+  },
+  "videos": {
+   "enabled": false
+  },
+  "photos": {
+   "enabled": false
+  },
+  "bundle_name": "basic",
+  "bundle_names": [
+   "basic"
+  ]
+ },
+ "cal_plus": {
+  "chores": {
+   "enabled": true
+  },
+  "dinner_plans": {
+   "enabled": false
+  },
+  "lists": {
+   "enabled": true
+  },
+  "countdowns": {
+   "enabled": true
+  },
+  "albums": {
+   "enabled": true
+  },
+  "character_customization": {
+   "enabled": true
+  },
+  "character_accessories": {
+   "enabled": true
+  },
+  "captions": {
+   "enabled": true
+  },
+  "doodles": {
+   "enabled": true
+  },
+  "greeting_cards": {
+   "enabled": true
+  },
+  "magic_import": {
+   "enabled": true
+  },
+  "meal_planning": {
+   "enabled": true,
+   "unsupported_hardware": false
+  },
+  "nudges": {
+   "enabled": true
+  },
+  "photos": {
+   "enabled": true
+  },
+  "remote_settings": {
+   "enabled": true
+  },
+  "rewards": {
+   "enabled": true,
+   "unsupported_hardware": false
+  },
+  "screensaver": {
+   "enabled": true
+  },
+  "sidekick": {
+   "enabled": true
+  },
+  "app_slideshow": {
+   "enabled": true
+  },
+  "timers": {
+   "enabled": true
+  },
+  "videos": {
+   "enabled": true
+  },
+  "recipes": {
+   "enabled": true
+  },
+  "disney": {
+   "enabled": true
+  },
+  "habit_tracking": {
+   "enabled": true
+  },
+  "bundle_name": "cal_plus",
+  "bundle_names": [
+   "cal_plus"
+  ]
+ }
+}

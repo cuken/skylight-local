@@ -1,0 +1,41 @@
+__pycache__/
+*.egg-info/
+*.pyc
+skyproxy/recordings.jsonl
+skyproxy/flows.jsonl
+apicap/
+*.apk
+*.keystore
+.mitmproxy*/
+.venv
+.venv/
+skylight.db
+*.db
+.gittoken
+
+# local dev scratch (database is already covered by *.db)
+dev-avatars/
+dev-media/
+
+# Rotate Frame build output: APK, signing keystore and aapt2/d8 intermediates.
+# Root-anchored so it cannot swallow a `build/` somewhere inside the web app.
+/build/
+
+# Local secrets. Never committed — see docs/webapp.md.
+.env.local
+.env
+# Mailbox credentials for the email transport (#138). An app password is a
+# standing grant to a mailbox that can both read imports and send as us.
+.secrets
+
+# Your own raw API captures. They hold your account data and tokens.
+reference/captures/*.jsonl
+
+# docker-compose.yml runtime state, certificates and secrets (docs/SETUP.md)
+/state/
+/certs/
+/secrets/
+/build/
+*.pem
+*.key
+.DS_Store

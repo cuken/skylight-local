@@ -1,0 +1,626 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every title is the serif. It is the most recognisable thing about the look. */
+h1, h2, h3, .serif { font-family: var(--serif); font-weight: 600; letter-spacing: 0.1px; }
+h1 { font-size: 30px; margin: 0; }
+h2 { font-size: 22px; margin: 0; }
+h3 { font-size: 17px; margin: 0; }
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: var(--accent-text); }
+input, select, textarea {
+  font: inherit; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--surface-3); border-radius: var(--radius-sm);
+  padding: 10px 12px; width: 100%;
+}
+/* ...but not the ones that are controls rather than fields. A checkbox given
+   `width: 100%` and 10px of padding becomes a full-width box that eats its own
+   row and squeezes the label it belongs to into a wrapping sliver. Most screens
+   never hit this because they draw their own `.check`; the rule still has to be
+   right for the ones that use a real input. */
+input[type="checkbox"], input[type="radio"], input[type="color"] {
+  width: auto; padding: 0; flex: none;
+}
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent-text); outline-offset: 2px;
+}
+
+.app { max-width: 1120px; margin: 0 auto; padding: 20px var(--pad) 96px; }
+/* Column layouts need the room; prose-width screens do not. */
+.app.wide { max-width: 1760px; }
+
+/* ---- page header: back arrow + serif title, toolbar beneath -------------- */
+
+.page-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.back {
+  width: 34px; height: 34px; border-radius: var(--radius-pill);
+  display: grid; place-items: center; color: var(--text-muted);
+}
+.back:hover { background: var(--surface-2); color: var(--text); }
+
+/* ---- the one control idiom: circular icon + label underneath ------------- */
+
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
+
+.iconbtn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 72px; padding: 0; background: none;
+}
+.iconbtn .disc {
+  width: var(--tap); height: var(--tap); border-radius: var(--radius-pill);
+  background: var(--surface-2); display: grid; place-items: center;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.iconbtn:hover .disc { background: var(--surface-3); }
+.iconbtn:active .disc { transform: scale(0.94); }
+.iconbtn .label { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+/* Disabled is opacity on BOTH icon and label — never a different colour. */
+.iconbtn:disabled { cursor: default; }
+.iconbtn:disabled .disc, .iconbtn:disabled .label { opacity: 0.38; }
+.iconbtn:disabled:hover .disc { background: var(--surface-2); }
+
+/* ---- hub ----------------------------------------------------------------- */
+
+.hub-head { display: flex; align-items: center; justify-content: center;
+            position: relative; margin: 8px 0 26px; }
+.hub-head .household { display: flex; align-items: center; gap: 8px;
+                       font-family: var(--serif); font-size: 19px; }
+.hub-head .corner { position: absolute; right: 0; top: 0; }
+
+.tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.tabs .iconbtn { width: 88px; }
+.tabs .iconbtn .label { color: var(--text); font-size: 13px; }
+
+.today-card {
+  margin: 34px auto 0; max-width: 360px; background: var(--surface-2);
+  border-radius: var(--radius-lg); padding: 20px 24px;
+}
+.today-card .muted { color: var(--text-muted); }
+
+/* ---- generic cards / rows ------------------------------------------------ */
+
+.card { background: var(--surface); border-radius: var(--radius-lg); padding: 18px; }
+.row {
+  border-radius: var(--radius-md); padding: 12px 16px; background: var(--surface-2);
+  display: flex; align-items: center; gap: 12px;
+}
+.row .grow { flex: 1; min-width: 0; }
+.row .title { font-weight: 500; }
+.row .sub { font-size: 13px; color: var(--text-muted); }
+
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.muted { color: var(--text-muted); }
+.faint { color: var(--text-faint); }
+
+/* ---- calendar agenda ----------------------------------------------------- */
+
+.agenda { display: flex; flex-direction: column; gap: 10px; }
+.agenda-day { display: grid; grid-template-columns: 56px 1fr; gap: 14px;
+              align-items: start; position: relative; }
+.agenda-gutter { text-align: center; padding-top: 12px; }
+.agenda-gutter .dow { font-size: 11px; letter-spacing: 0.8px;
+                      color: var(--text-muted); text-transform: uppercase; }
+.agenda-gutter .num { font-size: 22px; font-family: var(--serif); }
+.agenda-day.today .agenda-gutter .num {
+  background: var(--now); color: #fff; border-radius: var(--radius-pill);
+  width: 34px; height: 34px; display: grid; place-items: center; margin: 2px auto 0;
+}
+.agenda-day.today::before {
+  content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px;
+  width: 3px; border-radius: 2px; background: var(--now);
+}
+.agenda-events { display: flex; flex-direction: column; gap: 8px; }
+.agenda-empty { color: var(--text-faint); background: var(--surface-2);
+                border-radius: var(--radius-md); padding: 14px 16px; }
+
+/* ---- tasks: horizontally scrolling per-profile columns ------------------- */
+
+.columns { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px;
+           scroll-snap-type: x proximity; scrollbar-width: thin;
+           scrollbar-color: var(--surface-3) transparent; }
+.columns::-webkit-scrollbar { height: 10px; }
+.columns::-webkit-scrollbar-track { background: transparent; }
+.columns::-webkit-scrollbar-thumb { background: var(--surface-3);
+                                    border-radius: var(--radius-pill); }
+
+/*
+ * `flex: 1 1 340px` rather than `0 0 340px`: with a few profiles the columns
+ * grow to fill the row instead of leaving dead space beside a scrollbar, and
+ * with many they hold their basis and scroll. `max-width` stops two profiles
+ * stretching into a pair of very wide, mostly empty cards.
+ */
+.column { flex: 1 1 340px; max-width: 460px; scroll-snap-align: start;
+          background: var(--surface); border-radius: var(--radius-lg);
+          padding: 16px; align-self: flex-start; }
+.column.selected { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.45); }
+.column-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+
+.progress { height: 20px; border-radius: var(--radius-pill);
+            background: var(--surface-3); position: relative; overflow: hidden; }
+.progress .fill { position: absolute; inset: 0 auto 0 0; }
+.progress .frac { position: relative; font-size: 12px; color: var(--text);
+                  display: grid; place-items: center; height: 100%; }
+
+/* ---- avatars, chips, badges ---------------------------------------------- */
+
+.avatar { border-radius: var(--radius-pill); display: grid; place-items: center;
+          font-family: var(--serif); color: #fff; flex: none; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.pill { border-radius: var(--radius-pill); padding: 3px 10px; font-size: 12px; }
+
+.check {
+  width: 26px; height: 26px; border-radius: var(--radius-pill); flex: none;
+  border: 1.5px solid var(--surface-3); background: var(--surface);
+  display: grid; place-items: center;
+}
+.check.done { background: var(--accent); border-color: var(--accent); }
+
+/* ---- empty states: emoji, one sentence, an inline link ------------------- */
+
+.empty { display: grid; place-items: center; gap: 10px; padding: 42px 16px;
+         text-align: center; color: var(--text-muted); }
+.empty .emoji { font-size: 44px; line-height: 1; }
+
+/* ---- floating action ----------------------------------------------------- */
+
+.fab {
+  position: fixed; right: 24px; bottom: 24px; width: 58px; height: 58px;
+  border-radius: var(--radius-pill); background: var(--accent); color: #fff;
+  display: grid; place-items: center; box-shadow: var(--shadow);
+}
+.fab:active { transform: scale(0.95); }
+
+/* ---- dialog -------------------------------------------------------------- */
+
+/* Stacking order, in one place so it stays consistent:
+ *
+ *    10  .fab                     floats over page content
+ *    25  .shade / 26 its trigger  the device drop-down
+ *    30  .overflow-menu           the "..." menus
+ *   100  .scrim                   modals — ABOVE every one of the above
+ *
+ * The scrim used to be 20, which put it *under* the device shade (25) and the
+ * overflow menus (30): opening "rename" from inside the device list rendered
+ * the dialog behind the still-open shade, where it could not be clicked at all.
+ * Reported 2026-08-10.
+ *
+ * A modal is modal — it takes the whole screen and blocks interaction with
+ * everything behind it — so it belongs at the top of this list by definition,
+ * with a gap left below it for anything added later. */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+         display: grid; place-items: center; padding: 20px; z-index: 100; }
+.dialog { background: var(--surface); border-radius: var(--radius-lg);
+          padding: 22px; width: min(460px, 100%); box-shadow: var(--shadow);
+          max-height: 85vh; overflow-y: auto; }
+.dialog h2 { margin-bottom: 14px; }
+.field { margin-bottom: 12px; }
+.field > label { display: block; font-size: 13px; color: var(--text-muted);
+                 margin-bottom: 6px; }
+.actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+.btn { border-radius: var(--radius-pill); padding: 10px 18px;
+       background: var(--surface-2); }
+.btn:hover { background: var(--surface-3); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.danger { color: #ff8a7a; }
+
+/* ---- misc ---------------------------------------------------------------- */
+
+.banner { background: var(--surface-2); border-left: 3px solid var(--now);
+          border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; }
+.swatch { width: 34px; height: 34px; border-radius: var(--radius-pill);
+          border: 1px solid var(--surface-3); padding: 0; }
+.grid-cards { display: grid; gap: 14px;
+              grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+@media (max-width: 640px) {
+  .column { flex-basis: 88vw; }
+  .tabs .iconbtn { width: 76px; }
+}
+
+/* ---- overflow menu ------------------------------------------------------- */
+
+.overflow { position: relative; }
+.overflow-trigger {
+  width: 34px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+  color: var(--text); border: 1.5px solid transparent;
+}
+.overflow-trigger:hover { background: var(--surface-2); }
+.overflow-trigger.open { border-color: var(--accent); background: var(--surface-2); }
+
+.overflow-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); min-width: 200px;
+  background: var(--surface-2); border-radius: var(--radius-md); padding: 8px;
+  box-shadow: var(--shadow); z-index: 30;
+}
+.overflow-item {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 12px 14px; border-radius: var(--radius-sm); text-align: left;
+}
+.overflow-item:hover { background: var(--surface-3); }
+.overflow-item.danger { color: #ff7a5e; }
+
+/* ---- detail page --------------------------------------------------------- */
+
+.detail-rows { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+.detail-row { display: grid; grid-template-columns: 26px 1fr; gap: 14px;
+              align-items: start; }
+.detail-row .ico { color: var(--text-muted); padding-top: 2px; }
+.detail-label { color: var(--accent-text); font-size: 14px; }
+
+/* ---- device shade -------------------------------------------------------- */
+
+.shade-wrap { position: relative; width: min(760px, 100%); margin: 0 auto; }
+
+.shade-trigger {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 8px 16px; border-radius: 8px;
+  border: 1.5px solid transparent; font-family: var(--serif); font-size: 18px;
+}
+.shade-trigger:hover { background: var(--surface-2); }
+.shade-trigger.open {
+  border-color: var(--accent); background: var(--bg);
+  position: relative; z-index: 26;
+}
+
+.shade {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 25;
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 18px; box-shadow: var(--shadow);
+}
+
+.device-card {
+  border: 1px solid var(--surface-3); border-radius: var(--radius-md);
+  padding: 14px;
+}
+.device-head { display: flex; align-items: center; gap: 8px; }
+.device-id {
+  display: inline-block; margin-top: 8px;
+  background: var(--surface-2); color: var(--text-muted);
+}
+.device-app { background: var(--surface-2); margin-top: 4px; }
+.app-thumb {
+  width: 40px; height: 34px; border-radius: 8px; background: var(--surface-3);
+  display: grid; place-items: center; font-size: 18px; flex: none;
+}
+
+.radio {
+  width: 20px; height: 20px; border-radius: var(--radius-pill); flex: none;
+  border: 2px solid var(--surface-3); background: transparent;
+}
+.radio.on { background: var(--accent); border-color: var(--accent);
+            box-shadow: inset 0 0 0 3px var(--surface); }
+
+.add-device { width: 100%; padding: 14px; margin-top: 6px; font-weight: 600; }
+
+.add-chore {
+  width: 100%; padding: 11px; border-radius: var(--radius-md);
+  border: 1px dashed var(--surface-3); color: var(--text-muted); font-size: 14px;
+}
+.add-chore:hover { background: var(--surface-2); color: var(--text); }
+
+/* ---- photos -------------------------------------------------------------- */
+
+.album-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.chip {
+  border-radius: var(--radius-pill); padding: 7px 14px; font-size: 13px;
+  background: var(--surface-2); color: var(--text-muted);
+  border: 1.5px solid transparent;
+}
+.chip:hover { background: var(--surface-3); color: var(--text); }
+.chip.on { border-color: var(--accent); color: var(--text); }
+
+.dropzone { border-radius: var(--radius-lg); transition: background 120ms ease; }
+.dropzone.over { background: var(--surface-2);
+                 outline: 2px dashed var(--accent); outline-offset: 6px; }
+
+.photo-grid { display: grid; gap: 12px;
+              grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.photo { margin: 0; background: var(--surface); border-radius: var(--radius-md);
+         overflow: hidden; }
+.photo img, .photo video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+                           display: block; background: var(--surface-2); }
+.photo figcaption { display: flex; align-items: center; gap: 8px;
+                    padding: 10px 8px 10px 12px; font-size: 13px; }
+.photo figcaption .grow { flex: 1; min-width: 0; overflow: hidden;
+                          text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- recipes ------------------------------------------------------------- */
+
+.ingredients { margin: 0; padding-left: 20px; color: var(--text-muted);
+               font-size: 14px; display: grid; gap: 3px; }
+textarea { resize: vertical; font-family: var(--sans); }
+
+/* The whole card opens the recipe; the title is a real link inside it. */
+.recipe-card { cursor: pointer; }
+.recipe-card:hover { outline: 1.5px solid var(--surface-3); }
+.recipe-card h3 a { color: inherit; text-decoration: none; }
+.recipe-card h3 a:hover { text-decoration: underline; }
+
+/* The reading view. Sized to be read at arm's length with both hands busy,
+   which is why the steps are larger than anything else in the app and the
+   list is spaced rather than dense. */
+.recipe-body { display: flex; flex-direction: column; gap: 26px;
+               margin-top: 18px; max-width: 62ch; }
+.recipe-section { display: flex; flex-direction: column; gap: 10px; }
+.recipe-heading { font-family: var(--serif); font-size: 20px; margin: 0;
+                  color: var(--accent-text); }
+
+.recipe-ingredients { margin: 0; padding-left: 22px; display: grid; gap: 8px;
+                      font-size: 17px; line-height: 1.45; }
+.recipe-steps { margin: 0; padding-left: 24px; display: grid; gap: 14px;
+                font-size: 18px; line-height: 1.55; }
+.recipe-steps li::marker { color: var(--text-muted); }
+/* Free-form text keeps its own line breaks — they are its only structure. */
+.recipe-prose { margin: 0; font-size: 17px; line-height: 1.55;
+                white-space: pre-wrap; }
+
+/* ---- drill-down lists ----------------------------------------------------- */
+/* The sync flow is a sequence of screens, each a stack of full-width rows with
+   one primary action pinned to the bottom. Taken from the real Skylight web UI:
+   pick a provider, fill one short form, approve. Deliberately not a single
+   settings page with everything on it — the choices are sequential and each one
+   narrows the next. */
+
+.rowlist { display: flex; flex-direction: column; gap: 8px; }
+
+.rowlink {
+  width: 100%; text-align: left;
+  border-radius: var(--radius-md); padding: 14px 16px; background: var(--surface-2);
+  display: flex; align-items: center; gap: 12px; color: var(--text);
+}
+.rowlink:hover:not(:disabled) { background: var(--surface-3); }
+/* Reduced opacity on icon and label together, never a different colour. */
+.rowlink:disabled { opacity: 0.45; cursor: default; }
+.rowlink .grow { flex: 1; }
+.rowlink .why { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* A radio row: title, explanatory line, control on the right. */
+.optionrow {
+  width: 100%; text-align: left;
+  border-radius: var(--radius-md); padding: 12px 16px; background: var(--surface-2);
+  display: flex; align-items: center; gap: 12px; color: var(--text);
+  border: 1px solid transparent;
+}
+.optionrow.on { border-color: var(--accent); background: var(--surface-3); }
+.optionrow .grow { flex: 1; }
+.optionrow .sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+/* The single primary action, pinned low so it is always the obvious next step. */
+.bottom-action {
+  position: sticky; bottom: 0; margin-top: 28px;
+  padding: 14px 0 18px; background: var(--bg);
+  border-top: 1px solid var(--surface-2);
+}
+.bottom-action .btn { width: 100%; padding: 15px; font-weight: 600; }
+
+/* Day-of-week picker and the multi-profile chips (#71). Both are groups of
+   small toggle buttons, so they share a shape and differ only in width. */
+.daypicker, .whopicker { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.daybtn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font: inherit; font-size: 13px; cursor: pointer;
+}
+.daybtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.daybtn:focus-visible, .whopicker .chip:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.whopicker .chip {
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font: inherit; cursor: pointer;
+}
+
+/* "Last seen" on a device card — quiet by default, loud when it matters. */
+.device-seen { font-size: 13px; color: var(--text-faint); }
+.device-seen.stale { color: var(--warn, #b4682f); }
+
+/* List sections and the bulk-action bar (#71). */
+.section-head {
+  margin: 12px 0 4px; font-size: 12px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.bulkbar {
+  display: flex; gap: 8px; align-items: center; margin-top: 10px;
+  padding: 8px 10px; border-radius: 10px; background: var(--surface);
+  border: 1px solid var(--line); font-size: 14px;
+}
+.bulkbar select { max-width: 150px; }
+.pickbox { margin-right: 2px; }
+
+/* Month grid and the countdown strip (#71). */
+.month {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px; margin-top: 12px;
+}
+.month-dow {
+  font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-faint); text-align: center; padding-bottom: 2px;
+}
+.month-cell {
+  min-height: 92px; padding: 6px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+}
+.month-cell.outside { opacity: 0.45; }
+.month-cell.today { border-color: var(--accent); }
+.month-num { font-size: 13px; color: var(--text-faint); }
+.month-event {
+  font: inherit; font-size: 12px; text-align: left; border: 0;
+  border-radius: 6px; padding: 3px 6px; color: var(--text); cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.month-more { font-size: 11px; }
+
+.countdowns { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
+.countdown {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  min-width: 92px; padding: 8px 10px; border-radius: 12px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  font: inherit;
+}
+.countdown .days { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.countdown .unit { font-size: 11px; color: var(--text-faint); }
+.countdown .what {
+  font-size: 12px; margin-top: 4px; max-width: 100px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ---- Magic Import (#14) --------------------------------------------------
+ *
+ * The review list is the screen. Proposals read as a checklist rather than as
+ * forms, because the common action is "yes, all of that" and the uncommon one
+ * is correcting a single line — so the summary is editable in place and
+ * everything else is shown, not offered.
+ */
+.import-drop {
+  display: flex; align-items: center; justify-content: center;
+  padding: 28px; margin: 16px 0;
+  border: 2px dashed var(--surface-3); border-radius: var(--radius-md);
+  background: var(--surface-1); cursor: pointer; color: var(--text-muted);
+}
+.import-drop:hover { border-color: var(--accent); color: var(--text); }
+.import-drop input { display: none; }
+
+.import-link { display: flex; gap: 8px; margin: 12px 0 4px; }
+.import-link input { flex: 1; }
+
+.import-review { margin-top: 20px; }
+.import-review header h2 { font-size: 17px; margin: 0; }
+/* A filename from a phone is one unbroken 40-character token, and a long
+ * quotation has no spaces where it needs them either. Without this they set
+ * the width of the page and everything else scrolls sideways. */
+.import-source, .import-summary small { overflow-wrap: anywhere; }
+.import-group { margin-top: 18px; }
+.import-group h3 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-muted); margin: 0 0 8px;
+}
+.import-group ul { list-style: none; margin: 0; padding: 0; }
+.import-group li {
+  border-radius: var(--radius-md); background: var(--surface-1);
+  margin-bottom: 8px; padding: 10px 12px;
+}
+.import-group li.is-failed { border: 1px solid var(--danger, #a33); }
+.import-group label { display: flex; align-items: flex-start; gap: 10px; }
+.import-summary { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.import-summary small { font-size: 12px; color: var(--text-muted); }
+.import-summary small.error { color: var(--danger, #c66); }
+
+/* Editable in place: correcting a misread title is the single most common
+ * edit, and making it a dialog would put three clicks in front of a typo. */
+.import-edit {
+  background: transparent; border: none; border-bottom: 1px solid transparent;
+  color: var(--text); font: inherit; padding: 2px 0; width: 100%;
+}
+.import-edit:focus { border-bottom-color: var(--accent); outline: none; }
+
+/* Whose is this. The batch control sits above the groups and the per-row one
+ * beside the title, so the common case — one document, one child — is answered
+ * once and the exceptions are argued with in place. */
+.import-all-profile {
+  display: flex; align-items: center; gap: 8px; margin-top: 16px;
+  font-size: 13px; color: var(--text-muted);
+}
+.import-all-profile select, .import-profile {
+  background: var(--surface-2); border: 1px solid var(--surface-3);
+  border-radius: var(--radius-sm, 6px); color: var(--text);
+  font: inherit; font-size: 13px; padding: 4px 6px;
+}
+.import-profile { align-self: center; max-width: 40%; }
+
+.chip {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-3); color: var(--text-muted); align-self: center;
+}
+.import-actions { display: flex; gap: 10px; margin-top: 20px; }
+.import-history { margin-top: 32px; }
+.import-history ul { list-style: none; margin: 0; padding: 0; }
+.import-history li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid var(--surface-2);
+}
+
+/* The shop hand-off buttons (#137).
+   Icon-only: two names plus the overflow menu overflowed the card and crowded
+   the "Grocery - 6 open - Default grocery list" line. */
+.shopbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px; line-height: 0; flex: none;
+}
+.shopbtn svg { flex: none; }
+
+/* The header can wrap, and the text may shrink. Without `min-width: 0` a flex
+   child refuses to shrink below its content, which is what pushed the buttons
+   into the subtitle instead of letting the subtitle ellipsise. */
+.list-head { flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+.list-head-text { min-width: 0; }
+.list-head-text .sub { overflow-wrap: anywhere; }
+
+/* Model usage (#167). Figures first, then the two breakdowns that can be acted
+ * on — the point of the page is a decision, not a dashboard. */
+.usage-windows { display: flex; gap: 8px; margin: 12px 0 16px; }
+.usage-totals {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+.usage-figure {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px;
+  background: var(--surface-1); border-radius: var(--radius-md);
+}
+.usage-figure strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.usage-figure small { font-size: 12px; }
+
+.usage-days { list-style: none; margin: 0 0 20px; padding: 0; }
+.usage-days li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.usage-day {
+  width: 44px; font-size: 12px; color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.usage-bar { flex: 1; background: var(--surface-2); border-radius: 999px; height: 10px; }
+.usage-bar span {
+  display: block; height: 100%; border-radius: 999px; background: var(--accent);
+  min-width: 2px;
+}
+.usage-count {
+  width: 40px; text-align: right; font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide on a phone: the model column is a full model id. */
+.usage-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.usage-table th, .usage-table td {
+  text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+.usage-table th { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+/* Tasks grouped the way the frame groups them (#222). The rows now sit inside
+   a per-section wrapper, so `.stack`'s gap falls between sections rather than
+   between rows -- this puts the row spacing back. `.section-head` above is
+   reused as-is. */
+.stack > div > .row + .row { margin-top: 10px; }
+
+/* A profile's saved-up stars, beside the name as on the panel. */
+.stars-pill {
+  border-radius: var(--radius-pill); padding: 3px 10px; font-size: 12px;
+  background: var(--surface-2); color: var(--text-muted); flex: none;
+  white-space: nowrap;
+}

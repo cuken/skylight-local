@@ -1,0 +1,88 @@
+{
+ "_README": [
+  "STRUCTURAL EXAMPLE ONLY -- ships no artwork and no upstream content.",
+  "",
+  "The upstream product offers a licensed kid-friendly character celebration",
+  "add-on: when a profile on a premium avatar redeems a reward, the device's",
+  "redeem dialog plays a short per-avatar animation. This file documents the",
+  "SHAPE of the records the server returns for that feature; the names, messages",
+  "and file names below are invented placeholders, not the licensed content.",
+  "",
+  "The device's redeem dialog is driven entirely by this list: given an empty",
+  "list it falls back to the plain, non-premium dialog. The example keeps two",
+  "placeholder avatars (matching the catalogue's `comet` and `sprout`) with",
+  "three animations each.",
+  "",
+  "HOW THE SHAPE WAS LEARNED, because it is not scriptable: the avatars index",
+  "returns only the stock set, whatever query you give it. The premium records",
+  "appear solely in the `included` block of GET /api/frames/{frame}/categories,",
+  "and only for the avatar a profile is currently using. So the schema was read",
+  "one avatar at a time by assigning that avatar to a throwaway profile",
+  "(PATCH .../categories/{id} {\"avatar_id\": N}) and reading the response back.",
+  "",
+  "`file` names the operator's own mirror in SKYLIGHT_ANIMATION_DIR. No artwork",
+  "ships with this repo; the operator supplies image files named to match. The",
+  "bytes the upstream client expects are animated WebP loaded through Coil.",
+  "",
+  "`portrait_layout` and `landscape_layout` are two DIFFERENT enums in the app,",
+  "lowercase on the wire:",
+  "  portrait  : bottom | center_bottom | left_bottom | right_bottom",
+  "  landscape : left_bottom | right_bottom | right_center",
+  "",
+  "Keys are the avatar names, matched by the device as the exact string."
+ ],
+ "comet": {
+  "id": 147,
+  "display_position": 90,
+  "reward_animations": [
+   {
+    "cache_key": "reward_animations/comet-1",
+    "message": "You did it! Amazing work!",
+    "portrait_layout": "bottom",
+    "landscape_layout": "right_bottom",
+    "file": "comet_1.webp"
+   },
+   {
+    "cache_key": "reward_animations/comet-2",
+    "message": "A stellar finish! Well done!",
+    "portrait_layout": "left_bottom",
+    "landscape_layout": "left_bottom",
+    "file": "comet_2.webp"
+   },
+   {
+    "cache_key": "reward_animations/comet-3",
+    "message": "Nailed it! What a great job!",
+    "portrait_layout": "center_bottom",
+    "landscape_layout": "right_center",
+    "file": "comet_3.webp"
+   }
+  ]
+ },
+ "sprout": {
+  "id": 148,
+  "display_position": 10,
+  "reward_animations": [
+   {
+    "cache_key": "reward_animations/sprout-1",
+    "message": "Hooray! You finished everything!",
+    "portrait_layout": "bottom",
+    "landscape_layout": "right_bottom",
+    "file": "sprout_1.webp"
+   },
+   {
+    "cache_key": "reward_animations/sprout-2",
+    "message": "Terrific! All done and done!",
+    "portrait_layout": "right_bottom",
+    "landscape_layout": "right_bottom",
+    "file": "sprout_2.webp"
+   },
+   {
+    "cache_key": "reward_animations/sprout-3",
+    "message": "Fantastic work today!",
+    "portrait_layout": "left_bottom",
+    "landscape_layout": "left_bottom",
+    "file": "sprout_3.webp"
+   }
+  ]
+ }
+}
