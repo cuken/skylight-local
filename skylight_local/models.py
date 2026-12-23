@@ -496,6 +496,7 @@ class MealCategory(Base):
 class Recipe(Base):
     """Lives in the Recipe Box, independent of any date."""
     __tablename__ = "recipes"
+    mealie_id: Mapped[Optional[str]] = mapped_column(String(36))
     id: Mapped[int] = mapped_column(primary_key=True)
     household_id: Mapped[int] = mapped_column(ForeignKey("households.id"), index=True)
     summary: Mapped[str] = mapped_column(String(512))
@@ -515,6 +516,7 @@ class Recipe(Base):
 class Sitting(Base):
     """A recipe placed on a date. Carries its own rrule, same as events."""
     __tablename__ = "sittings"
+    request_id: Mapped[Optional[str]] = mapped_column(String(36))
     id: Mapped[int] = mapped_column(primary_key=True)
     household_id: Mapped[int] = mapped_column(ForeignKey("households.id"), index=True)
     recipe_id: Mapped[Optional[int]] = mapped_column(ForeignKey("recipes.id"))

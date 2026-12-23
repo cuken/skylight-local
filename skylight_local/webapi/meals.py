@@ -13,6 +13,13 @@ from __future__ import annotations
 
 import datetime as dt
 from typing import Optional
+from uuid import UUID
+import os
+from pathlib import Path
+
+import httpx
+from sqlalchemy.dialects.sqlite import insert
+from ..config import settings
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
@@ -456,7 +463,55 @@ async def add_to_grocery_list(recipe_id: int,
 # sittings — a recipe placed on a day
 # ---------------------------------------------------------------------------
 
+class MealieHit(BaseModel):
+    id: UUID
+    name: str = Field(min_length=1, max_length=512)
+
+
+async def _mealie_get(path: str, params=None):
+    # This host-level credential belongs only to the static household.
+    url = os.getenv("SKYLIGHT_MEALIE_URL", "")
+    try:
+        token = Path(os.environ["SKYLIGHT_MEALIE_TOKEN_FILE"]).read_text().strip()
+        if not url.startswith("https://") or not token or settings.web_auth != "static":
+            raise ValueError
+        async with httpx.AsyncClient(timeout=5, trust_env=False) as client:
+            response = await client.get(url.rstrip("/") + path, params=params,
+                                        headers={"Authorization": "Bearer " + token})
+            response.raise_for_status()
+            return response.json()
+    except (httpx.HTTPError, OSError, KeyError, ValueError):
+        raise WebError(503, "Mealie is unavailable. You can still use Skylight recipes.") from None
+
+
+@router.get("/meals/mealie", response_model=list[MealieHit])
+async def search_mealie(q: str = Query(min_length=1, max_length=150),
+                        principal: WebPrincipal = Depends(requires(CAP_WRITE))):
+    if principal.subject != "static" or "static" not in principal.roles:
+        raise WebError(403, "Mealie is configured for the static household only.")
+    data = await _mealie_get("/api/recipes", {"search": q, "perPage": 20})
+    return [MealieHit.model_validate(item) for item in data["items"]]
+
+
+@router.post("/meals/mealie/{source_id}", response_model=RecipeOut)
+async def select_mealie(source_id: UUID, principal: WebPrincipal = Depends(requires(CAP_WRITE)),
+                        session: AsyncSession = Depends(get_session)):
+    if principal.subject != "static" or "static" not in principal.roles:
+        raise WebError(403, "Mealie is configured for the static household only.")
+    source = MealieHit.model_validate(await _mealie_get(f"/api/recipes/{source_id}"))
+    if source.id != source_id:
+        raise WebError(502, "Unexpected recipe from Mealie.")
+    await session.execute(insert(Recipe).values(household_id=principal.household_id,
+                          mealie_id=str(source.id), summary=source.name).on_conflict_do_nothing())
+    row = (await session.scalars(select(Recipe).where(Recipe.household_id == principal.household_id,
+                                Recipe.mealie_id == str(source.id)))).one()
+    result = recipe_json(row)
+    await session.commit()
+    return result
+
+
 class SittingCreate(BaseModel):
+    request_id: Optional[UUID] = None
     summary: str = Field(min_length=1, max_length=512)
     date: str
     meal_category_id: Optional[int] = None
@@ -498,7 +553,11 @@ async def create_sitting(body: SittingCreate,
                          principal: WebPrincipal = Depends(requires(CAP_WRITE)),
                          session: AsyncSession = Depends(get_session)) -> dict:
     day = _date(body.date, "date")
-    row = Sitting(
+    if body.recipe_id is not None:
+        await _owned_recipe(session, principal.household_id, body.recipe_id)
+    if body.meal_category_id is not None:
+        await _owned_category(session, principal.household_id, body.meal_category_id)
+    values = dict(
         household_id=principal.household_id,
         summary=body.summary.strip(),
         note=body.note,
@@ -509,10 +568,17 @@ async def create_sitting(body: SittingCreate,
         recurring=bool(body.rrule),
         draft=False,
     )
-    session.add(row)
+    if body.request_id:
+        key = str(body.request_id)
+        await session.execute(insert(Sitting).values(**values, request_id=key).on_conflict_do_nothing())
+        row = (await session.scalars(select(Sitting).where(Sitting.household_id == principal.household_id,
+                                     Sitting.request_id == key))).one()
+    else:
+        row = Sitting(**values)
+        session.add(row)
     await session.commit()
     await session.refresh(row)
-    return sitting_json(row, day.isoformat())
+    return sitting_json(row, row.date.date().isoformat())
 
 
 class SittingUpdate(BaseModel):

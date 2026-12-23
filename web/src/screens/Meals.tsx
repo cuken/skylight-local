@@ -260,6 +260,18 @@ function SittingDialog({ day, editing, categories, recipes, onClose, onSaved }: 
   const [recipeId, setRecipeId] = useState<number | "">(editing?.recipe_id ?? "");
   const [summary, setSummary] = useState(editing?.summary ?? "");
   const [note, setNote] = useState(editing?.note ?? "");
+  const cache = useQueryClient();
+  const [requestId] = useState(() => crypto.randomUUID?.());
+  const [finding, setFinding] = useState(false);
+  const [term, setTerm] = useState("");
+  const search = useMutation({ mutationFn: (q: string) =>
+    api.get<{ id: string; name: string }[]>(`/meals/mealie?q=${encodeURIComponent(q)}`) });
+  const pick = useMutation({ mutationFn: (id: string) =>
+    api.post<Recipe>(`/meals/mealie/${id}`, {}), onSuccess: (recipe) => {
+      cache.setQueryData<Recipe[]>(["recipes"], (rows = []) =>
+        rows.some(r => r.id === recipe.id) ? rows : [...rows, recipe]);
+      setRecipeId(recipe.id); setSummary(recipe.summary); setFinding(false);
+    } });
   const [categoryId, setCategoryId] = useState<number | "">(
     editing?.meal_category_id ?? categories[0]?.id ?? "");
   /*
@@ -296,7 +308,7 @@ function SittingDialog({ day, editing, categories, recipes, onClose, onSaved }: 
 
   const save = useMutation({
     mutationFn: () => {
-      if (!editing) return api.post("/meals/sittings", { ...body(), date: day });
+      if (!editing) return api.post("/meals/sittings", { ...body(), date: day, request_id: requestId });
       // Editing one occurrence of a series goes through the instance route,
       // which EXDATEs that date and stores the edit as a one-off on it.
       return editing.recurring
@@ -318,6 +330,17 @@ function SittingDialog({ day, editing, categories, recipes, onClose, onSaved }: 
           <option value="">Just type a name</option>
           {recipes.map((r) => <option key={r.id} value={r.id}>{r.summary}</option>)}
         </select>
+        <button type="button" onClick={() => setFinding(!finding)}>Find in Mealie</button>
+        {finding && <div>
+          <label htmlFor="mealie-search">Recipe name</label>
+          <input id="mealie-search" value={term} maxLength={150} onChange={e => setTerm(e.target.value)} />
+          <button type="button" disabled={!term.trim() || search.isPending}
+                  onClick={() => search.mutate(term.trim())}>Search</button>
+          {search.data?.map(hit => <button type="button" key={hit.id} disabled={pick.isPending}
+            onClick={() => pick.mutate(hit.id)}>{hit.name}</button>)}
+          {search.data?.length === 0 && <p>No recipes found.</p>}
+          <ErrorNote error={search.error ?? pick.error} />
+        </div>}
       </div>
       <div className="field">
         <label htmlFor="summary">Name</label>

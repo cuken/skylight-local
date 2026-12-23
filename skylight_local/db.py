@@ -43,6 +43,8 @@ async def init_db() -> None:
 # database holds real household data, so add them in place. SQLite's
 # ADD COLUMN is cheap and this is a no-op once applied.
 _ADDED_COLUMNS: tuple[tuple[str, str, str], ...] = (
+    ("recipes", "mealie_id", "VARCHAR(36)"),
+    ("sittings", "request_id", "VARCHAR(36)"),
     ("messages", "liked", "BOOLEAN DEFAULT 0"),
     # A recipe a model read off a page with no JSON-LD (#132).
     ("recipes", "inferred", "BOOLEAN DEFAULT 0"),
@@ -120,6 +122,9 @@ def _add_missing_columns(conn) -> None:
         if any(r[1] == column for r in rows):
             continue
         conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {ddl}"))
+    for table, key in (("recipes", "mealie_id"), ("sittings", "request_id")):
+        conn.execute(text(f"CREATE UNIQUE INDEX IF NOT EXISTS uq_{table}_{key} "
+                          f"ON {table}(household_id, {key})"))
 
 
 def _relax_chore_category(conn) -> None:

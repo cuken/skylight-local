@@ -4250,6 +4250,27 @@
         "title": "MealCategoryOut",
         "type": "object"
       },
+      "MealieHit": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "MealieHit",
+        "type": "object"
+      },
       "ModelOut": {
         "properties": {
           "context": {
@@ -6119,6 +6140,18 @@
               }
             ],
             "title": "Recipe Id"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
           },
           "rrule": {
             "anyOf": [
@@ -11307,6 +11340,107 @@
           }
         ],
         "summary": "Update Category",
+        "tags": [
+          "meals"
+        ]
+      }
+    },
+    "/api/v1/meals/mealie": {
+      "get": {
+        "operationId": "search_mealie_api_v1_meals_mealie_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 150,
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MealieHit"
+                  },
+                  "title": "Response Search Mealie Api V1 Meals Mealie Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "webBearer": []
+          }
+        ],
+        "summary": "Search Mealie",
+        "tags": [
+          "meals"
+        ]
+      }
+    },
+    "/api/v1/meals/mealie/{source_id}": {
+      "post": {
+        "operationId": "select_mealie_api_v1_meals_mealie__source_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "webBearer": []
+          }
+        ],
+        "summary": "Select Mealie",
         "tags": [
           "meals"
         ]

@@ -1368,6 +1368,40 @@ export interface paths {
         patch: operations["update_category_api_v1_meals_categories__category_id__patch"];
         trace?: never;
     };
+    "/api/v1/meals/mealie": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Mealie */
+        get: operations["search_mealie_api_v1_meals_mealie_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meals/mealie/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Select Mealie */
+        post: operations["select_mealie_api_v1_meals_mealie__source_id__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meals/sittings": {
         parameters: {
             query?: never;
@@ -4971,6 +5005,16 @@ export interface components {
             /** Position */
             position: number;
         };
+        /** MealieHit */
+        MealieHit: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
         /** ModelOut */
         ModelOut: {
             /** Context */
@@ -5502,6 +5546,8 @@ export interface components {
             note?: string | null;
             /** Recipe Id */
             recipe_id?: number | null;
+            /** Request Id */
+            request_id?: string | null;
             /** Rrule */
             rrule?: string | null;
             /** Summary */
@@ -8351,6 +8397,68 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MealCategoryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_mealie_api_v1_meals_mealie_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealieHit"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    select_mealie_api_v1_meals_mealie__source_id__post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeOut"];
                 };
             };
             /** @description Validation Error */
