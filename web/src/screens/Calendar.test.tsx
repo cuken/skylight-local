@@ -21,7 +21,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { CalendarScreen } from "./Calendar";
+import { CalendarScreen, EventDialog } from "./Calendar";
 import { mockApi, profile, signedIn } from "../test/server";
 import { renderScreen } from "../test/render";
 
@@ -29,7 +29,9 @@ function event(over: Record<string, unknown> = {}) {
   return {
     id: "1-1", event_id: 1, summary: "Dinner", description: null,
     location: null, starts_at: "2026-08-12T18:00:00Z", ends_at: null,
-    all_day: false, recurring: false, rrule: null, category_ids: [], ...over,
+    all_day: false, recurring: false, rrule: null, category_ids: [],
+    countdown_enabled: false, duration_seconds: 0, editable: true,
+    source_calendar_id: null, ...over,
   };
 }
 
@@ -62,6 +64,28 @@ describe("Calendar week agenda", () => {
 
     expect(within(dayRow("11")).getByText("Late film")).toBeInTheDocument();
     expect(within(dayRow("12")).queryByText("Late film")).not.toBeInTheDocument();
+  });
+
+  it("keeps an all-day birthday on its UTC calendar date", async () => {
+    const api = server([event({ starts_at: "2026-08-09T00:00:00Z", all_day: true,
+                    summary: "Birthday" })]);
+    renderScreen(<CalendarScreen />);
+    await screen.findByText("Birthday");
+    expect(within(dayRow("9")).getByText("Birthday")).toBeInTheDocument();
+    const query = new URLSearchParams(api.lastCall("GET", "/calendar_events")!.query);
+    expect(Date.parse(query.get("after")!)).toBeLessThanOrEqual(Date.parse("2026-08-09"));
+  });
+
+  it("opens and saves an imported all-day date without shifting it", async () => {
+    const birthday = { ...event(), starts_at: "2026-12-24T00:00:00Z", all_day: true };
+    signedIn();
+    const api = mockApi({ "PATCH /calendar_events/1": birthday });
+    renderScreen(<EventDialog profiles={[]} defaultDate={new Date()} event={birthday}
+                              onClose={() => {}} onSaved={() => {}} />);
+    expect(screen.getByLabelText("Date")).toHaveValue("2026-12-24");
+    await userEvent.click(screen.getByRole("button", { name: /^save$/i }));
+    await waitFor(() => expect(api.lastCall("PATCH", "/calendar_events/1")?.body)
+      .toMatchObject({ starts_at: "2026-12-24T00:00:00.000Z", all_day: true }));
   });
 
   it("groups a midday event on its own day", async () => {

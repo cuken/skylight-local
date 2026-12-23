@@ -45,6 +45,10 @@ function addDays(date: Date, days: number): Date {
 const isoDay = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`
   + `-${String(d.getDate()).padStart(2, "0")}`;
+// All-day events encode a calendar date at UTC midnight, not a local instant.
+const eventDay = (event: Pick<CalendarEvent, "all_day" | "starts_at">) =>
+  event.all_day ? new Date(event.starts_at).toISOString().slice(0, 10)
+    : isoDay(new Date(event.starts_at));
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()
   && a.getDate() === b.getDate();
@@ -78,14 +82,18 @@ export function CalendarScreen() {
     [anchor, monthStart, view]);
   const windowStart = view === "week" ? anchor : monthStart;
   const windowEnd = addDays(windowStart, view === "week" ? 7 : 42);
+  // Fetch the union of local-day and UTC-date windows; the grid only renders
+  // the requested days. Either midnight may be earlier depending on timezone.
+  const after = new Date(Math.min(+windowStart, Date.parse(isoDay(windowStart))));
+  const before = new Date(Math.max(+windowEnd, Date.parse(isoDay(windowEnd))));
   const today = new Date();
   const onThisWeek = sameDay(anchor, startOfWeek(today));
 
   const events = useQuery({
     queryKey: ["events", isoDay(windowStart), view],
     queryFn: () => api.get<CalendarEvent[]>(
-      `/calendar_events?after=${windowStart.toISOString()}`
-      + `&before=${windowEnd.toISOString()}`),
+      `/calendar_events?after=${after.toISOString()}`
+      + `&before=${before.toISOString()}`),
   });
   const countdowns = useQuery({
     queryKey: ["countdowns"],
@@ -101,7 +109,7 @@ export function CalendarScreen() {
   const byDay = useMemo(() => {
     const grouped = new Map<string, CalendarEvent[]>();
     for (const event of events.data ?? []) {
-      const key = isoDay(new Date(event.starts_at));
+      const key = eventDay(event);
       grouped.set(key, [...(grouped.get(key) ?? []), event]);
     }
     return grouped;
@@ -259,7 +267,7 @@ export function EventDialog({ profiles, defaultDate, event, instanceId,
 }) {
   const start = event ? new Date(event.starts_at) : null;
   const [summary, setSummary] = useState(event?.summary ?? "");
-  const [date, setDate] = useState(isoDay(start ?? defaultDate));
+  const [date, setDate] = useState(event ? eventDay(event) : isoDay(defaultDate));
   const [time, setTime] = useState(start ? clockTime(start) : "09:00");
   const [endTime, setEndTime] = useState(
     event?.ends_at ? clockTime(new Date(event.ends_at)) : "10:00");
@@ -288,7 +296,7 @@ export function EventDialog({ profiles, defaultDate, event, instanceId,
     mutationFn: () => {
       // Build from local wall-clock so "9am" means 9am here, then send UTC.
       const starts = allDay
-        ? new Date(`${date}T00:00:00`)
+        ? new Date(`${date}T00:00:00Z`)
         : new Date(`${date}T${time}:00`);
       const ends = allDay ? null : new Date(`${date}T${endTime}:00`).toISOString();
       const body: Record<string, unknown> = {

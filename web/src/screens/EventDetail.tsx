@@ -97,7 +97,7 @@ export function EventDetailScreen() {
 
   const when = !start ? "" : data?.all_day
     ? start.toLocaleDateString(undefined,
-        { weekday: "long", month: "short", day: "numeric" })
+        { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" })
     : `${start.toLocaleDateString(undefined,
         { weekday: "long", month: "short", day: "numeric" })}, ${clock(start)}`
       + (end ? ` — ${clock(end)}` : "");
