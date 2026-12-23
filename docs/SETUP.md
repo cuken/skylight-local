@@ -67,7 +67,7 @@ alternative if you install an unpatched APK. It ships `arm64-v8a` and
 | **A generic Android 11 tablet** (Allwinner A133, sold as a "digital calendar") | What the author's frame runs today. `/system` was locked, so it uses the bundled-CA patch. |
 | **Raspberry Pi 4 or 5 with LineageOS 20** (Android 13, [KonstaKANG's builds](https://konstakang.com/devices/)) | Ran for weeks. Rooted, so either CA option works. The Pi 5's onboard Wi-Fi was flaky; the Pi 4 was solid. |
 | **Android 13 emulator** (AVD, `google_apis` image, API 33) | Good for trying things out before you buy hardware. |
-| **Apolosign 21.5" (Android 16)** | Reported working by a community member once the exact-alarm permission is granted (`USE_EXACT_ALARM`, now in the patch). |
+| **Apolosign 21.5" (Android 16)** | Reported working by [u/iAmSpaceman](https://www.reddit.com/user/iAmSpaceman/) once the exact-alarm permission is granted (`USE_EXACT_ALARM`, now in the patch). |
 
 A real Skylight frame **won't** work as the target: its app is signed with
 Skylight's key and you can't change what it trusts.
@@ -424,7 +424,8 @@ the `SCHEDULE_EXACT_ALARM` permission is denied by default for sideloaded apps.
 The app calls `AlarmManager.setExact()` during cache prewarm right after the
 calendar opens; the `SecurityException` is caught and turned into a silent
 `Process.killProcess`, so it looks like the OS is SIGKILLing the app for no
-reason. (Diagnosed by a community member on an Android 16 device — thank you.)
+reason. (Diagnosed by [u/iAmSpaceman](https://www.reddit.com/user/iAmSpaceman/)
+on an Android 16 device — thank you.)
 
 The patch now adds the `USE_EXACT_ALARM` permission, so a freshly patched APK
 just works. If you installed an **unpatched** APK, grant it by hand instead:

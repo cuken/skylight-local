@@ -253,8 +253,8 @@ but it was never used: the app runs on a real Android build.
 runs, it's fine. I used KonstaKANG's builds, first on a Pi 5, then on a Pi 4, whose Wi-Fi was much more
 reliable.
 
-So I stuck to Android 11–13 and assumed 14+ was a dead end. It isn't — a community member later ran it
-down. On Android 14+, `SCHEDULE_EXACT_ALARM` is denied by default for a sideloaded app, and the app's
+So I stuck to Android 11–13 and assumed 14+ was a dead end. It isn't — [u/iAmSpaceman](https://www.reddit.com/user/iAmSpaceman/)
+later ran it down. On Android 14+, `SCHEDULE_EXACT_ALARM` is denied by default for a sideloaded app, and the app's
 cache-prewarm calls `AlarmManager.setExact()` right after the calendar opens. The `SecurityException`
 is caught and handed to a release build's no-op logger, which immediately calls
 `Process.killProcess(myPid())` — so the "signal 9, no crash log" I'd blamed on the OS was the app
