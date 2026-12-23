@@ -253,6 +253,16 @@ but it was never used: the app runs on a real Android build.
 runs, it's fine. I used KonstaKANG's builds, first on a Pi 5, then on a Pi 4, whose Wi-Fi was much more
 reliable.
 
+So I stuck to Android 11–13 and assumed 14+ was a dead end. It isn't — a community member later ran it
+down. On Android 14+, `SCHEDULE_EXACT_ALARM` is denied by default for a sideloaded app, and the app's
+cache-prewarm calls `AlarmManager.setExact()` right after the calendar opens. The `SecurityException`
+is caught and handed to a release build's no-op logger, which immediately calls
+`Process.killProcess(myPid())` — so the "signal 9, no crash log" I'd blamed on the OS was the app
+quietly shooting itself. Declaring `USE_EXACT_ALARM` in the manifest (now part of `patch-apk.sh`), or
+granting it at runtime with `adb shell cmd appops set com.skylight SCHEDULE_EXACT_ALARM allow`, makes
+14, 15 and 16 work. A good reminder that "the OS is killing it" is sometimes an app catching its own
+exception and lying about it.
+
 **Then came seven hours of "Wi-Fi" problems.** The app sat on *"Something Went Wrong. Try checking your
 Wi-Fi network."* We chased power supplies, overheating, a Wi-Fi driver crash, a USB Wi-Fi dongle, a ROM
 rebuild and three Android versions. The message was lying. There were two real causes:
@@ -446,7 +456,7 @@ shell. It works, and it isn't part of this repo.
 | Dumping the firmware | The loader can only read the bootloader region, and there was nothing of Skylight's in `/system` anyway |
 | Collecting old app versions from the update check | Only two builds are ever offered (current and legacy). Claiming an older version doesn't walk a chain |
 | Waydroid | Planned, never needed. The app runs on a native Android build |
-| Android 16 | The app is killed every few seconds. Use Android 11–13 |
+| Android 16 (and 14/15) | The app self-kills every few seconds — a swallowed exact-alarm `SecurityException`, not the OS. Add `USE_EXACT_ALARM` (now in the patch) or grant it with `appops` |
 | adb as the push transport | Silently dead for weeks; replaced by MQTT |
 | Patching the app to unlock Plus | Pointless: it's server-decided, and the work is server-side |
 | Overriding only the flag bootstrap | The live stream reverted it |

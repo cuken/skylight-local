@@ -146,12 +146,15 @@ async def test_device_activate_creates_a_frame(client, web):
 
 async def test_device_activate_returns_the_frames_token(client, web):
     """
-    The #177 regression. Without `include_token=True` the client finishes
-    activation never having been told its token, stores `meta.watchdog_token`
-    as its Basic password instead, and every Basic-authenticated endpoint
-    (calendar_events, albums) 401s while the Bearer ones keep working -- which
-    reads as "some data loads and some doesn't", not as an auth failure.
+    The frame app (26.20.0, ok/a$e$a.smali) stores `meta.watchdog_token` as its
+    HTTP Basic *password* and ignores `data.attributes.token`. So both must be
+    the frame's real token, or every Basic-authenticated endpoint
+    (calendar_events, categories, albums, messages) 401s while the Bearer ones
+    keep working -- which reads as "some data loads and some doesn't", not as an
+    auth failure. (#177 handled `data.attributes.token`; the device grant also
+    has to put the token in `meta.watchdog_token`.)
     """
+    import base64
     from skylight_local import db as dbmod
     from skylight_local.models import Frame
     from sqlalchemy import select
@@ -160,15 +163,26 @@ async def test_device_activate_returns_the_frames_token(client, web):
     r = await client.post("/hq/device/activate",
                           headers={"Authorization": f"Bearer {t['access_token']}"})
     assert r.status_code == 200, r.text
-    attrs = r.json()["data"]["attributes"]
+    body = r.json()
+    attrs = body["data"]["attributes"]
 
     assert attrs.get("token"), "the frame must be told its own token"
     async with dbmod.sessionmaker()() as s:
         frame = (await s.execute(select(Frame))).scalars().first()
     assert attrs["token"] == frame.token, \
         "the token handed to the device must be the one we stored"
-    assert attrs["token"] != r.json()["meta"]["watchdog_token"], \
-        "the watchdog token is not a credential; it is never persisted"
+    assert body["meta"]["watchdog_token"] == frame.token, \
+        "the app uses meta.watchdog_token as its Basic password; it must be real"
+
+    # Prove it end-to-end: a client that authenticates exactly as the app does
+    # -- Basic, with watchdog_token as the password -- must reach a Basic endpoint.
+    wd = body["meta"]["watchdog_token"]
+    hdr = {"Authorization": "Basic " + base64.b64encode(f"x:{wd}".encode()).decode()}
+    probe = await client.get("/hq/calendar_events", headers=hdr,
+                             params={"after": "2026-01-01T00:00:00Z",
+                                     "before": "2026-02-01T00:00:00Z"})
+    assert probe.status_code == 200, \
+        f"watchdog_token must work as the Basic password, got {probe.status_code}"
 
     # And the token actually authenticates, which is the whole point.
     import base64

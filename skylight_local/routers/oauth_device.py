@@ -300,8 +300,15 @@ async def device_activate(request: Request,
         "data": doc,
         "meta": {
             "country_code": settings.local_country_code,
-            # Required and non-null. The watchdog app uses it; harmless here.
-            "watchdog_token": secrets.token_urlsafe(24)[:32],
+            # The frame app (26.20.0, ok/a$e$a.smali) stores `meta.watchdog_token`
+            # as its HTTP Basic *password* and ignores `data.attributes.token`
+            # entirely -- so this MUST be the frame's real token, or every
+            # Basic-authenticated /hq endpoint (calendar_events, categories,
+            # albums, messages) 401s while Bearer ones keep working. Setting it
+            # to `frame.token` is also correct under the older #177 assumption
+            # that the client reads `data.attributes.token`, so it is safe
+            # regardless of which field a given build actually reads.
+            "watchdog_token": frame.token,
         },
     }
 

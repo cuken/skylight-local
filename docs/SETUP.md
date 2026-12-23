@@ -53,8 +53,13 @@ Three things make it talk to you instead, and each one fails in a different way:
 **A server.** Anything that runs Docker: a NAS, a mini PC, a Raspberry Pi. It
 needs ports 443 and 8883 reachable from the frame.
 
-**A device for the frame.** The app needs **Android 11 to 13**. On Android 16 it
-kills itself every few seconds; 14 and 15 are untested. It ships `arm64-v8a` and
+**A device for the frame.** **Android 11 to 13** works with no extra steps.
+**Android 14, 15 and 16** also work, but only once the app can schedule exact
+alarms — otherwise it appears to kill itself every few seconds (see below).
+`patch-apk.sh` now bakes in the `USE_EXACT_ALARM` permission, which fixes this
+at install with no root or adb; the device-side `appops` commands in the
+[Android 14+](#android-14-and-up-the-every-few-seconds-self-kill) section are an
+alternative if you install an unpatched APK. It ships `arm64-v8a` and
 `armeabi-v7a` code. What has been used:
 
 | Device | Notes |
@@ -62,6 +67,7 @@ kills itself every few seconds; 14 and 15 are untested. It ships `arm64-v8a` and
 | **A generic Android 11 tablet** (Allwinner A133, sold as a "digital calendar") | What the author's frame runs today. `/system` was locked, so it uses the bundled-CA patch. |
 | **Raspberry Pi 4 or 5 with LineageOS 20** (Android 13, [KonstaKANG's builds](https://konstakang.com/devices/)) | Ran for weeks. Rooted, so either CA option works. The Pi 5's onboard Wi-Fi was flaky; the Pi 4 was solid. |
 | **Android 13 emulator** (AVD, `google_apis` image, API 33) | Good for trying things out before you buy hardware. |
+| **Apolosign 21.5" (Android 16)** | Reported working by a community member once the exact-alarm permission is granted (`USE_EXACT_ALARM`, now in the patch). |
 
 A real Skylight frame **won't** work as the target: its app is signed with
 Skylight's key and you can't change what it trusts.
@@ -411,5 +417,30 @@ reset, which un-pairs it.
 different key. Uninstall it (which un-pairs the frame), install, and pair again. Then
 keep that key.
 
-**The app closes itself every few seconds.** It's on Android 14+ (16 for sure). Use
-an Android 11–13 device.
+#### Android 14 and up: the "every few seconds" self-kill
+
+**The app closes itself every few seconds (no crash dialog).** On Android 14+
+the `SCHEDULE_EXACT_ALARM` permission is denied by default for sideloaded apps.
+The app calls `AlarmManager.setExact()` during cache prewarm right after the
+calendar opens; the `SecurityException` is caught and turned into a silent
+`Process.killProcess`, so it looks like the OS is SIGKILLing the app for no
+reason. (Diagnosed by a community member on an Android 16 device — thank you.)
+
+The patch now adds the `USE_EXACT_ALARM` permission, so a freshly patched APK
+just works. If you installed an **unpatched** APK, grant it by hand instead:
+
+```bash
+adb shell cmd appops set com.skylight SCHEDULE_EXACT_ALARM allow
+# Recommended on 14–16 so Doze doesn't freeze the Pushy MQTT connection:
+adb shell dumpsys deviceidle whitelist +com.skylight
+adb shell cmd appops set com.skylight RUN_IN_BACKGROUND allow
+adb shell cmd appops set com.skylight RUN_ANY_IN_BACKGROUND allow
+```
+
+**Android 16 and Private DNS.** If you point the frame at the server with static
+DNS, also turn off opportunistic encrypted DNS, or Android 16 may quietly
+upgrade the DHCP resolver to DNS-over-TLS and bypass your override:
+
+```bash
+adb shell settings put global private_dns_mode off
+```

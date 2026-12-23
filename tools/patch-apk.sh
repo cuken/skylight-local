@@ -12,10 +12,15 @@
 #
 # What it changes:
 #
-#   1. Manifest: removes android:sharedUserId="android.uid.system".
-#      On a real frame the app is platform-signed and runs as the system user.
-#      Nobody else can reproduce that signature, so it has to go or the APK
-#      will not install (INSTALL_FAILED_SHARED_USER_INCOMPATIBLE).
+#   1. Manifest:
+#      - removes android:sharedUserId="android.uid.system". On a real frame the
+#        app is platform-signed and runs as the system user. Nobody else can
+#        reproduce that signature, so it has to go or the APK will not install
+#        (INSTALL_FAILED_SHARED_USER_INCOMPATIBLE).
+#      - adds USE_EXACT_ALARM. On Android 14+ the app's exact-alarm call is
+#        denied by default for sideloaded apps and the failure is swallowed into
+#        a silent self-kill (looks like a SIGKILL loop with no crash log). This
+#        permission is granted at install and fixes it without root or adb.
 #
 #   2. ns/h.smali (WifiConnectionStatusSource), three edits:
 #      a. getNetworkId() is redacted to -1 for any app without privileged Wi-Fi
@@ -145,13 +150,34 @@ if [ "$VCODE" != "$EXPECTED_VERSION_CODE" ]; then
 fi
 
 # ---- 1. manifest ------------------------------------------------------------
-say "Removing sharedUserId…"
+say "Patching the manifest (sharedUserId, exact-alarm permission)…"
 python3 - "$WORK/AndroidManifest.xml" <<'PY'
 import re, sys
 p = sys.argv[1]; s = open(p).read()
+
+# (a) remove the system-only sharedUserId so the APK installs off-frame.
 out = re.sub(r'\s*android:sharedUserId="[^"]*"', '', s, count=1)
+print("  sharedUserId removed" if s != out else "  sharedUserId (not present)")
+
+# (b) declare USE_EXACT_ALARM. On Android 14+ SCHEDULE_EXACT_ALARM is denied
+#     by default for sideloaded apps, and the app calls AlarmManager.setExact()
+#     during cache prewarm right after the calendar opens; the resulting
+#     SecurityException is swallowed and turned into a silent self-kill, so the
+#     app appears to be SIGKILLed every few seconds with no crash log. This
+#     permission is granted at install without a prompt and satisfies the call.
+perm = ('    <uses-permission '
+        'android:name="android.permission.USE_EXACT_ALARM"/>\n')
+if 'android.permission.USE_EXACT_ALARM' in out:
+    print("  USE_EXACT_ALARM (already present)")
+else:
+    m = re.search(r'(<uses-permission\b)', out)
+    if m:                                   # insert before the first permission
+        out = out[:m.start()] + perm + out[m.start():]
+    else:                                   # or right after <manifest ...>
+        out = re.sub(r'(<manifest\b[^>]*>\s*)', r'\1' + perm, out, count=1)
+    print("  USE_EXACT_ALARM added")
+
 open(p, "w").write(out)
-print("  removed" if s != out else "  (not present)")
 PY
 
 # ---- 2. Wi-Fi gate ----------------------------------------------------------
